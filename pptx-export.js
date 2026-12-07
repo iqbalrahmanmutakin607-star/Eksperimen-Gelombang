@@ -153,19 +153,6 @@
     return rows;
   }
 
-  function addInstructionSlide(pptx, payload) {
-    const slide = addPage(pptx, "Petunjuk kerja", "Langkah singkat untuk setiap percobaan");
-    const items = payload.instructions || [];
-    const rowH = Math.min(0.65, 4.7 / Math.max(items.length, 1));
-    items.forEach((item, index) => {
-      const y = 1.62 + index * rowH;
-      roundRect(slide, pptx, 0.72, y + 0.04, 0.36, 0.36, COLORS.pale);
-      text(slide, String(index + 1), { x: 0.72, y: y + 0.035, w: 0.36, h: 0.36, fontSize: 12, bold: true, color: COLORS.green, align: "center" });
-      text(slide, item, { x: 1.28, y, w: 11.25, h: rowH - 0.04, fontSize: 12.5, color: COLORS.ink, valign: "mid", breakLine: false });
-      if (index < items.length - 1) rect(slide, pptx, 1.28, y + rowH - 0.01, 11.25, 0.008, COLORS.line);
-    });
-  }
-
   function addIdentitySlide(pptx, payload) {
     const slide = addPage(pptx, "LKPD Eksperimen Gelombang", "Membaca grafik dan tabel dari simulasi digital");
     const identity = payload.identity || {};
@@ -352,7 +339,6 @@
     pptx.lang = "id-ID";
     pptx.theme = { headFontFace: FONT, bodyFontFace: FONT, lang: "id-ID" };
     addIdentitySlide(pptx, payload);
-    addInstructionSlide(pptx, payload);
     addObservationSlide(pptx, payload);
     addCalculationSlide(pptx, payload);
     const trials = payload.trials || [];
