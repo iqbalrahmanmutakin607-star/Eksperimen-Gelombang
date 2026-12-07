@@ -238,6 +238,9 @@
 
   function updateGroupQuestionAccess() {
     const selected = state.identity.kelompok;
+    document.querySelectorAll("[data-group-tab]").forEach((tab) => {
+      tab.classList.toggle("is-assigned", tab.dataset.groupTab === selected);
+    });
     document.querySelectorAll("[data-group-question]").forEach((card) => {
       const active = card.dataset.groupQuestion === selected && Boolean(GROUP_CONFIGS[selected]);
       const textarea = card.querySelector("textarea[data-answer]");
@@ -250,6 +253,20 @@
     });
     const conclusion = document.querySelector('[data-answer="conclusion"]');
     if (conclusion) conclusion.disabled = !GROUP_CONFIGS[selected];
+  }
+
+  function activateGroupQuestionTab(groupKey, focusTab = false) {
+    const selectedTab = GROUP_CONFIGS[String(groupKey)] ? String(groupKey) : "1";
+    document.querySelectorAll("[data-group-tab]").forEach((tab) => {
+      const active = tab.dataset.groupTab === selectedTab;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focusTab) tab.focus();
+    });
+    document.querySelectorAll("[data-group-question]").forEach((panel) => {
+      panel.hidden = panel.dataset.groupQuestion !== selectedTab;
+    });
   }
 
   function updateGroupDependentFields() {
@@ -305,6 +322,7 @@
     renderTrialRows();
     renderCalculationRows();
     updateGroupDependentFields();
+    activateGroupQuestionTab(groupKey);
     updateSimulation();
     queueSave();
   }
@@ -934,6 +952,7 @@
     renderCalculationRows();
     updateGroupStatus();
     updateGroupDependentFields();
+    activateGroupQuestionTab(state.identity.kelompok);
     updateGroupParameterAccess();
   }
 
@@ -978,6 +997,25 @@
     if (!hasStarted) return;
     const tab = event.target.closest("[data-tab]");
     if (tab) activateTab(tab.dataset.tab);
+  });
+
+  const groupAnalysisTabList = document.querySelector(".group-analysis-tabs");
+  groupAnalysisTabList.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-group-tab]");
+    if (tab) activateGroupQuestionTab(tab.dataset.groupTab);
+  });
+  groupAnalysisTabList.addEventListener("keydown", (event) => {
+    const tabs = Array.from(groupAnalysisTabList.querySelectorAll("[data-group-tab]"));
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    let next = current;
+    if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    activateGroupQuestionTab(tabs[next].dataset.groupTab, true);
   });
   tabList.addEventListener("keydown", (event) => {
     if (!hasStarted) return;
@@ -1137,12 +1175,10 @@
     const questionCard = document.querySelector(`[data-group-question="${group}"]`);
     const answerKey = group === "1" ? "analysisA" : group === "2" ? "analysisB" : "analysisC";
     const textFrom = (selector) => document.querySelector(selector)?.textContent.trim() || "";
-    const steps = Array.from(document.querySelectorAll("#lkpd .instruction-list li"), (item) => item.textContent.trim());
     return {
       identity: { ...state.identity },
       group,
       groupConfig: groupConfig ? { ...groupConfig } : null,
-      instructions: steps,
       concept: textFrom("#lkpd .concept-note p"),
       trials: state.trials.map((trial) => ({
         snapshot: trial.snapshot ? { ...trial.snapshot } : null,
