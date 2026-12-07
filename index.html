@@ -190,26 +190,15 @@ h1 span { color: var(--green); }
 .identity-grid input::placeholder, input::placeholder { color: #9ba8a0; }
 .identity-group-status { padding: 10px 12px; margin: -7px 0 16px; background: #f1f6f2; border-radius: 8px; }
 .identity-group-status p { margin: 0; color: #4d5e54; font-size: 10px; line-height: 1.45; }
-.worksheet-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.worksheet-info-grid > div { padding-right: 22px; }
-.worksheet-info-grid > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
-.worksheet-info-grid h3, .worksheet-subsection > h3, .conclusion-section h3 { margin: 0 0 6px; font-size: 14px; }
-.worksheet-info-grid p { margin: 0; color: #53635a; font-size: 11px; line-height: 1.55; }
+.worksheet-subsection > h3, .conclusion-section h3 { margin: 0 0 6px; font-size: 14px; }
 .timing-card { display: flex; align-items: center; gap: 15px; padding: 14px 16px; margin-top: 16px; background: var(--amber-pale); border: 1px solid #f0e0bf; border-radius: 10px; }
 .timing-clock { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; color: #90601f; background: #fff; border-radius: 50%; font-size: 16px; font-weight: 780; }
 .timing-card strong { color: #63481f; font-size: 12px; }
 .timing-card p { margin: 3px 0 0; color: #765c32; font-size: 10px; }
 .worksheet-subsection { margin-top: 26px; }
 .worksheet-subsection > h3 { margin-bottom: 10px; }
-.worksheet-step-connection { padding: 10px 12px; margin: 0 0 12px; color: #4d5e54; background: #f1f6f2; border-radius: 8px; font-size: 10px; }
-.worksheet-step-connection a { color: var(--green-dark); font-weight: 740; text-underline-offset: 2px; }
-.instruction-list { display: grid; gap: 8px; padding-left: 22px; margin: 0; color: #4e5f56; font-size: 11px; }
+.instruction-list { display: grid; gap: 5px; padding: 11px 12px 11px 30px; margin: 0; color: #4e5f56; background: #f7f9f7; border: 1px solid #e5ece7; border-radius: 9px; font-size: 11px; line-height: 1.55; }
 .instruction-list li { padding-left: 3px; }
-.reading-guide { padding: 18px; background: #f7f9f7; border: 1px solid #e6ece8; border-radius: 10px; }
-.reading-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
-.reading-grid > div { padding: 10px 12px; background: #fff; border: 1px solid #e8eeea; border-radius: 8px; }
-.reading-grid strong { display: block; margin-bottom: 4px; font-size: 10px; }
-.reading-grid p { margin: 0; color: var(--muted); font-size: 10px; }
 .conversion-reminder { padding: 9px 11px; margin: 12px 0 0; color: #765c32; background: #fff8eb; border-radius: 7px; font-size: 10px; }
 .table-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 11px; }
 .table-heading > div { display: flex; align-items: start; gap: 10px; }
@@ -255,6 +244,7 @@ h1 span { color: var(--green); }
 .mini-button { min-height: 28px; padding: 5px 7px; color: var(--green-dark); background: #f1f7f3; border: 1px solid #d4e3d9; border-radius: 6px; font-size: 9px; font-weight: 680; }
 .mini-button:hover { background: #e5f1e9; }
 .mini-button.danger { color: var(--red); background: #fff8f7; border-color: #ecd4d0; }
+.row-delete-button { display: block; width: 100%; margin-top: 7px; }
 .check-button { width: 100%; min-height: 30px; margin-top: 5px; padding: 5px; color: #fff; background: var(--green); border: 0; border-radius: 6px; font-size: 9px; font-weight: 710; }
 .check-button:hover { background: var(--green-dark); }
 .feedback { max-width: 210px; padding: 7px; margin-top: 6px; color: #53635a; background: #f2f6f3; border-left: 3px solid #91b7a0; border-radius: 0 5px 5px 0; font-size: 9px; line-height: 1.45; }
@@ -365,10 +355,6 @@ h1 span { color: var(--green); }
   .worksheet-paper { padding: 18px 13px; }
   .identity-grid { grid-template-columns: 1fr; }
   .identity-grid label { grid-template-columns: 94px minmax(0, 1fr); }
-  .worksheet-info-grid { grid-template-columns: 1fr; gap: 13px; }
-  .worksheet-info-grid > div { padding-right: 0; }
-  .worksheet-info-grid > div + div { padding-top: 12px; padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
-  .reading-grid { grid-template-columns: 1fr; gap: 8px; }
   .table-heading { align-items: start; flex-direction: column; }
   .table-heading > .button { align-self: stretch; }
   .timing-card, .presentation-card { align-items: start; }
@@ -411,7 +397,6 @@ h1 span { color: var(--green); }
   .data-table input, .data-table textarea, .identity-grid input, .identity-grid select, .question-field textarea, .conclusion-section textarea { min-height: 22px; padding: 3px 5px; color: #111; border-color: #999; background: transparent; font-size: 7pt; }
   .data-table textarea { min-height: 28px; }
   .identity-grid { grid-template-columns: 1fr 1fr; }
-  .worksheet-info-grid, .reading-grid { break-inside: avoid; }
   .snapshot-cell details > .snapshot-content { display: block !important; }
   .snapshot-cell summary { list-style: none; }
   .snapshot-cell summary::-webkit-details-marker { display: none; }
@@ -572,49 +557,21 @@ h1 span { color: var(--green); }
       </div>
 
       <div class="worksheet-paper">
-        <div class="worksheet-info-grid">
-          <div><h3>Tujuan kegiatan</h3><p>Murid membaca data gelombang dari grafik atau tabel simulasi, menentukan A, λ, T, menghitung f dan v, serta menjelaskan langkah dan satuannya.</p></div>
-          <div><h3>Alat dan bahan</h3><p>Simulasi digital gelombang, perangkat yang tersedia atau tampilan bersama, LKPD, alat tulis, dan kalkulator bila tersedia.</p></div>
-        </div>
-
-          <div class="timing-card">
-          <div class="timing-clock" aria-hidden="true">Alur</div>
-          <div><strong>Urutan kegiatan</strong><p>Siapkan simulasi, lakukan lima percobaan dengan kondisi yang berbeda, lalu periksa catatan dan satuan. Setelah eksperimen, presentasikan hasil dan berikan umpan balik.</p></div>
-        </div>
-
         <div class="worksheet-subsection">
-          <p class="worksheet-step-connection">Untuk panduan urutan penggunaan simulasi, <a href="#langkah-pengerjaan" data-open-tab="eksperimen">buka Langkah pengerjaan di tab Eksperimen →</a></p>
           <h3>Petunjuk kerja</h3>
           <ol class="instruction-list">
-            <li>Bekerjalah dalam kelompok. Bagi peran untuk mengoperasikan simulasi, membaca grafik/tabel, mencatat, dan memeriksa hitungan. Peran dapat dirangkap.</li>
-            <li>Pastikan tampilan simulasi memiliki grafik simpangan terhadap posisi dan grafik simpangan terhadap waktu dengan label, skala, dan satuan yang terbaca.</li>
-            <li>Pilih nomor kelompok pada identitas terlebih dahulu. Nilai awal dan tugas pada setiap baris tabel akan terisi otomatis; hanya variabel tugas kelompok yang dapat diubah.</li>
-            <li><strong>Kelompok 1:</strong> ubah amplitudo A; pertahankan periode T dan cepat rambat acuan medium vₘ.</li>
-            <li><strong>Kelompok 2:</strong> ubah periode T; pertahankan amplitudo A dan vₘ.</li>
-            <li><strong>Kelompok 3:</strong> ubah vₘ; pertahankan amplitudo A dan periode T. vₘ adalah kondisi medium simulasi, sehingga λ dan cepat rambat hasil v dapat berubah.</li>
-            <li>Lakukan sedikitnya lima percobaan. Setelah setiap percobaan disimpan, nilai A, T, dan vₘ terisi otomatis di tabel. Baca λ dari grafik posisi, lalu hitung f dan v sendiri memakai rumus pada judul kolom. Bandingkan hasil λ dengan jarak satu gelombang pada grafik posisi.</li>
-            <li>Gunakan data yang terlihat pada grafik dan satuan pada judul kolom; jangan menebak atau mengisi angka yang tidak tersedia.</li>
+            <li>Ubah hanya variabel tugas kelompokmu (Kelompok 1: A, Kelompok 2: T, Kelompok 3: vₘ); pertahankan variabel lainnya. Amati grafik posisi dan waktu, lalu tekan <strong>“Simpan percobaan + kedua grafik” satu kali</strong> agar kondisi, isian, dan foto grafik tersimpan pada baris yang sama. Ulangi sedikitnya lima kali. Di tabel, lengkapi λ, f, v, dan langkah hitung; nilai A, T, vₘ, serta foto grafik terisi otomatis.</li>
           </ol>
         </div>
 
         <div class="concept-note"><strong>Catatan konsep</strong><p>Simulasi ini memakai model gelombang sinus ideal (linear): A mengubah simpangan maksimum, tetapi tidak mengubah panjang gelombang, frekuensi, atau cepat rambat. Kelompok 3 mengubah kondisi medium; pada tali nyata, cepat rambat dapat berubah ketika tegangan tali berubah dengan massa per satuan panjang tetap.</p></div>
 
-        <div class="worksheet-subsection reading-guide">
-          <h3>Panduan membaca data</h3>
-          <div class="reading-grid">
-            <div><strong>Amplitudo, A (meter, m)</strong><p>Nilai dari pengaturan simulasi akan masuk otomatis ke tabel. Pada grafik, A adalah jarak vertikal dari garis setimbang ke puncak atau lembah.</p></div>
-            <div><strong>Panjang gelombang, λ (meter, m)</strong><p>Jarak mendatar antara dua titik berurutan yang sefase pada grafik simpangan-posisi.</p></div>
-            <div><strong>Periode, T (sekon/detik, s)</strong><p>Nilai dari pengaturan simulasi akan masuk otomatis ke tabel. Pada grafik waktu, T adalah selang antara dua keadaan sefase.</p></div>
-            <div><strong>Frekuensi, f (hertz, Hz) dan cepat rambat, v (meter per sekon, m/s)</strong><p>Hitung dengan rumus yang tercantum di tabel pengamatan. Pastikan satuan yang digunakan konsisten.</p></div>
-          </div>
-        </div>
-
         <div class="worksheet-subsection observation-section">
-          <div class="table-heading"><div><span class="section-number">1</span><div><h3>Catatan hasil pengamatan</h3><p>Tekan “Simpan percobaan + kedua grafik” setelah mengatur simulasi. Nilai variabel yang diubah serta A, T, dan vₘ akan terisi otomatis. Isi λ, f, v, dan perhitungan sendiri; foto grafik ikut tersimpan sebagai petunjuk.</p></div></div><button id="add-trial" class="button button-secondary no-print" type="button" disabled>＋ Tambah percobaan</button></div>
+          <div class="table-heading"><div><span class="section-number">1</span><div><h3>Catatan hasil pengamatan</h3><p>Nilai A, T, dan vₘ serta foto grafik tersimpan otomatis. Isi λ, f, v, dan perhitungan sendiri. Gunakan <strong>Hapus data &amp; grafik</strong> untuk menghapus seluruh isi pada satu baris.</p></div></div><button id="add-trial" class="button button-secondary no-print" type="button" disabled>＋ Tambah percobaan</button></div>
           <div class="table-scroll">
             <table class="data-table observation-table">
               <caption>Data simulasi otomatis dan isian hasil pengamatan murid</caption>
-              <thead><tr><th scope="col">No.</th><th scope="col">Variabel kelompok dan kondisi tetap</th><th scope="col">Amplitudo, A (m)<br><small>otomatis</small></th><th scope="col">Panjang gelombang, λ (m)<br><small>rumus: λ = vₘ × T</small></th><th scope="col">Periode, T (s)<br><small>otomatis</small></th><th scope="col">Frekuensi, f (Hz)<br><small>rumus: f = 1/T</small></th><th scope="col">Cepat rambat, v (m/s)<br><small>rumus: v = f × λ</small></th><th scope="col">Cepat rambat acuan medium, vₘ (m/s)<br><small>otomatis</small></th><th scope="col">Petunjuk grafik/tabel atau catatan pengamatan</th><th scope="col">Pengaturan simulasi tersimpan</th></tr></thead>
+              <thead><tr><th scope="col">No.</th><th scope="col">Variabel kelompok dan kondisi tetap</th><th scope="col">Amplitudo, A (m)<br><small>otomatis</small></th><th scope="col">Panjang gelombang, λ (m)<br><small>rumus: λ = vₘ × T</small></th><th scope="col">Periode, T (s)<br><small>otomatis</small></th><th scope="col">Frekuensi, f (Hz)<br><small>rumus: f = 1/T</small></th><th scope="col">Cepat rambat, v (m/s)<br><small>rumus: v = f × λ</small></th><th scope="col">Cepat rambat acuan medium, vₘ (m/s)<br><small>otomatis</small></th><th scope="col">Petunjuk grafik/tabel atau catatan pengamatan</th><th scope="col">Kondisi tersimpan dan aksi baris</th></tr></thead>
               <tbody id="observation-rows"></tbody>
             </table>
           </div>
