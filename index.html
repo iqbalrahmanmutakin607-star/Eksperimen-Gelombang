@@ -57,14 +57,13 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .55; }
 .start-intro { max-width: 610px; margin-bottom: 4px; color: var(--muted); font-size: 14px; }
 .start-identity-grid { padding-bottom: 12px; }
 .start-button { min-width: 210px; margin-top: 4px; }
-.panel, .control-card, .graph-card, .worksheet-paper, .objective-card, .guide-card, .save-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
-.hero { position: relative; min-height: 350px; overflow: hidden; padding: 46px 52px 24px; background: #edf4ef; border-color: #e1ebe4; }
+.panel, .control-card, .graph-card, .worksheet-paper, .objective-card, .save-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.hero { position: relative; min-height: 230px; overflow: hidden; padding: 46px 52px; background: #edf4ef; border-color: #e1ebe4; }
 .hero-copy { position: relative; z-index: 2; max-width: 570px; }
 .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 11px; font-weight: 760; letter-spacing: .11em; text-transform: uppercase; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin-bottom: 15px; font-size: clamp(36px, 5vw, 58px); line-height: 1.04; letter-spacing: -.055em; font-weight: 730; }
 h1 span { color: var(--green); }
-.lead { max-width: 510px; margin-bottom: 24px; color: #586a60; font-size: 17px; line-height: 1.6; }
 .hero-wave { position: absolute; top: 35px; right: -1%; width: 46%; height: 210px; opacity: .82; }
 .hero-wave svg { width: 100%; height: 100%; overflow: visible; }
 .hero-wave path { fill: none; stroke-linecap: round; }
@@ -80,17 +79,13 @@ h1 span { color: var(--green); }
 .button-quiet:not(:disabled):hover { background: #f3f6f3; }
 .button-danger { color: var(--red); background: #fff; border-color: #e5c5c1; }
 .button-danger:not(:disabled):hover { background: #fff4f3; }
-.hero-foot { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 22px; margin-top: 34px; border-top: 1px solid #d8e5dc; }
-.hero-foot > div { display: flex; align-items: center; gap: 10px; color: #586a60; font-size: 12px; font-weight: 600; }
 .step-number { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; color: var(--green); background: #fff; border: 1px solid #d6e6dc; border-radius: 50%; font-size: 10px; font-weight: 750; }
 .experiment-steps { padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
 .experiment-steps .section-heading { margin-bottom: 14px; }
-.work-step-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; padding: 0; margin: 0; list-style: none; }
+.work-step-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; padding: 0; margin: 0; list-style: none; }
 .work-step-list li { display: flex; align-items: start; gap: 11px; padding: 13px; background: #f7f9f7; border: 1px solid #e5ece7; border-radius: 10px; }
-.work-step-list li:last-child { grid-column: 1 / -1; }
 .work-step-list strong { display: block; color: #34483c; font-size: 12px; }
 .work-step-list p { margin: 3px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
-.steps-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
 .section-block { margin-top: 48px; scroll-margin-top: 82px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
 .section-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.15; letter-spacing: -.04em; }
@@ -101,11 +96,6 @@ h1 span { color: var(--green); }
 .objective-card { display: flex; align-items: center; gap: 18px; padding: 21px 24px; }
 .objective-icon { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; color: var(--green); background: var(--green-pale); border-radius: 13px; font-size: 25px; }
 .objective-card p { max-width: 950px; margin: 0; color: #43544b; font-size: 15px; }
-.quick-guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
-.guide-card { min-height: 142px; padding: 17px 18px; box-shadow: none; }
-.guide-index { display: inline-block; min-width: 30px; margin-bottom: 11px; color: var(--green); font-size: 15px; font-weight: 760; }
-.guide-card h3 { margin-bottom: 5px; font-size: 14px; letter-spacing: -.01em; }
-.guide-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .time-strip { display: grid; grid-template-columns: 1fr 1.6fr 1.35fr; gap: 0; overflow: hidden; margin-top: 15px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .time-strip > div { display: flex; min-height: 66px; flex-direction: column; justify-content: center; padding: 10px 16px; border-right: 1px solid var(--line); }
 .time-strip > div:last-child { border-right: 0; }
@@ -329,9 +319,7 @@ h1 span { color: var(--green); }
   .control-card { padding: 16px; }
   .result-grid { grid-template-columns: 1fr 1fr; }
   .result-card-note { grid-column: 1 / -1; min-height: 76px; }
-  .quick-guide-grid { grid-template-columns: repeat(2, 1fr); }
-  .work-step-list { grid-template-columns: 1fr; }
-  .work-step-list li:last-child { grid-column: auto; }
+  .work-step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .time-strip { grid-template-columns: repeat(2, 1fr); }
   .time-strip > div:nth-child(2) { border-right: 0; }
   .time-strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -351,18 +339,15 @@ h1 span { color: var(--green); }
   .hero { min-height: 0; padding: 29px 22px 18px; }
   .hero-copy { max-width: 100%; }
   h1 { font-size: 37px; }
-  .lead { max-width: 430px; font-size: 14px; }
   .hero-wave { top: 20px; right: -16%; width: 70%; opacity: .2; }
-  .hero-foot { grid-template-columns: 1fr; gap: 9px; margin-top: 25px; padding-top: 16px; }
+  .work-step-list { grid-template-columns: 1fr; }
   .section-block { margin-top: 37px; }
   .experiment-steps { padding: 17px; }
-  .steps-actions .button { width: 100%; }
   .section-heading { align-items: start; flex-direction: column; }
   .section-heading-row { align-items: start; }
   .section-heading h2 { font-size: 27px; }
   .objective-card { align-items: start; padding: 17px; }
   .objective-card p { font-size: 13px; }
-  .guide-card { min-height: 0; padding: 14px; }
   .time-strip { grid-template-columns: 1fr 1fr; }
   .time-strip > div { min-height: 70px; padding: 9px 11px; }
   .time-strip span:last-child { font-size: 10px; }
@@ -404,16 +389,15 @@ h1 span { color: var(--green); }
   .no-print, .site-header, .hero .button, .parameter-range, .graph-slider, .save-actions, #add-trial, .check-button, .snapshot-actions { display: none !important; }
   .tab-panel[hidden] { display: block !important; }
   .page-shell { max-width: none; padding: 0; }
-  .panel, .control-card, .graph-card, .worksheet-paper, .objective-card, .guide-card, .save-card { box-shadow: none; }
-  .hero { min-height: auto; padding: 17mm 15mm 8mm; }
+  .panel, .control-card, .graph-card, .worksheet-paper, .objective-card, .save-card { box-shadow: none; }
+  .hero { min-height: auto; padding: 17mm 15mm; }
   .hero-wave { opacity: .35; }
-  .hero-foot { margin-top: 12mm; }
   .section-block { margin-top: 10mm; break-inside: auto; }
   .section-heading { break-after: avoid; }
   .simulation-layout { grid-template-columns: 0.8fr 2fr; }
   .control-card { position: static; }
   .simulation-main { display: grid; }
-  .graph-card, .model-note, .objective-card, .guide-card, .timing-card, .presentation-card, .save-card { break-inside: avoid; }
+  .graph-card, .model-note, .objective-card, .timing-card, .presentation-card, .save-card { break-inside: avoid; }
   .chart-wrap, .chart, .empty-chart { min-height: 0; }
   .chart { display: block !important; }
   .empty-chart { min-height: 32mm; }
@@ -479,16 +463,9 @@ h1 span { color: var(--green); }
       <div class="hero-copy">
         <p class="eyebrow">Lembar kegiatan peserta didik</p>
         <h1>Mengamati gelombang,<br><span>membaca datanya.</span></h1>
-        <p class="lead">Ubah satu variabel sesuai tugas kelompokmu, amati grafik posisi dan waktu, lalu catat hasil pembacaan serta perhitunganmu di LKPD digital.</p>
-        <a class="button button-primary" href="#simulasi">Mulai eksperimen <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-wave" aria-hidden="true">
         <svg viewBox="0 0 420 180" preserveAspectRatio="none"><path class="wave-back" d="M0 90 C35 90 35 28 70 28 S105 152 140 152 175 28 210 28 245 152 280 152 315 28 350 28 385 90 420 90"/><path class="wave-front" d="M0 90 C35 90 35 45 70 45 S105 135 140 135 175 45 210 45 245 135 280 135 315 45 350 45 385 90 420 90"/></svg>
-      </div>
-      <div class="hero-foot">
-        <div><span class="step-number">01</span><span>Atur variabel dan baca grafik</span></div>
-        <div><span class="step-number">02</span><span>Lakukan sedikitnya lima percobaan</span></div>
-        <div><span class="step-number">03</span><span>Hitung, simpulkan, lalu presentasikan</span></div>
       </div>
     </section>
 
@@ -500,26 +477,17 @@ h1 span { color: var(--green); }
         <span class="objective-icon" aria-hidden="true">↗</span>
         <p>Murid membaca data gelombang dari grafik atau tabel, menentukan amplitudo (A), panjang gelombang (λ), dan periode (T), menghitung frekuensi (f) serta cepat rambat (v), lalu menjelaskan langkah dan satuannya.</p>
       </div>
-      <div class="quick-guide-grid">
-        <article class="guide-card"><span class="guide-index">A</span><h3>Amplitudo</h3><p>Simpangan maksimum dari garis setimbang ke puncak atau lembah.</p></article>
-        <article class="guide-card"><span class="guide-index">λ</span><h3>Panjang gelombang</h3><p>Jarak antara dua titik berurutan yang sefase pada grafik posisi.</p></article>
-        <article class="guide-card"><span class="guide-index">T</span><h3>Periode</h3><p>Waktu antara dua keadaan sefase pada grafik waktu.</p></article>
-        <article class="guide-card"><span class="guide-index">f · v</span><h3>Frekuensi dan cepat rambat</h3><p>Tentukan dari hasil pembacaan serta langkah hitungmu.</p></article>
-      </div>
     </section>
 
     <section id="langkah-pengerjaan" class="section-block experiment-steps" aria-labelledby="experiment-steps-title">
       <div class="section-heading">
-        <div><p class="eyebrow">Panduan eksperimen</p><h2 id="experiment-steps-title">Langkah pengerjaan</h2><p class="section-intro">Ikuti urutan ini untuk setiap percobaan. Hasil kondisi dan foto grafik akan masuk ke baris LKPD yang sama.</p></div>
+        <div><p class="eyebrow">Panduan eksperimen</p><h2 id="experiment-steps-title">Langkah pengerjaan</h2><p class="section-intro">Ulangi tiga langkah ini untuk setiap percobaan. Data dan foto grafik tersimpan pada baris LKPD yang sama.</p></div>
       </div>
       <ol class="work-step-list">
-        <li><span class="step-number">1</span><div><strong>Pastikan kelompokmu sudah dipilih</strong><p>Pengaturan simulasi akan membuka variabel yang menjadi tugas kelompokmu dan mengunci dua variabel lainnya.</p></div></li>
-        <li><span class="step-number">2</span><div><strong>Ubah satu variabel sesuai tugas</strong><p>Kelompok 1 mengubah A, Kelompok 2 mengubah T, dan Kelompok 3 mengubah vₘ. Amati grafik pada skala tetap.</p></div></li>
-        <li><span class="step-number">3</span><div><strong>Amati kedua grafik</strong><p>Gunakan penggeser waktu dan posisi bila perlu. Perhatikan perubahan gelombang serta penanda pada grafik posisi dan grafik waktu.</p></div></li>
-        <li><span class="step-number">4</span><div><strong>Simpan percobaan satu kali</strong><p>Tekan “Simpan percobaan + kedua grafik”. Kondisi variabel, nilai A, T, vₘ, dan kedua foto grafik otomatis masuk ke baris percobaan berikutnya di LKPD.</p></div></li>
-        <li><span class="step-number">5</span><div><strong>Ulangi, lalu lengkapi LKPD</strong><p>Lakukan sedikitnya lima percobaan. Di LKPD, isi λ, f, v, langkah hitung, dan analisis kelompokmu; A, T, dan vₘ sudah terisi otomatis.</p></div></li>
+        <li><span class="step-number">1</span><div><strong>Ubah satu variabel tugas</strong><p>Kelompok 1 mengubah A, Kelompok 2 mengubah T, atau Kelompok 3 mengubah vₘ. Variabel lain tetap.</p></div></li>
+        <li><span class="step-number">2</span><div><strong>Amati kedua grafik dan simpan</strong><p>Atur waktu atau posisi bila perlu, lalu tekan “Simpan percobaan + kedua grafik” satu kali. Kondisi dan foto masuk ke baris LKPD yang sama.</p></div></li>
+        <li><span class="step-number">3</span><div><strong>Ulangi dan lengkapi LKPD</strong><p>Lakukan sedikitnya lima percobaan. Isi λ, f, v, langkah hitung, dan analisis; A, T, dan vₘ terisi otomatis.</p></div></li>
       </ol>
-      <div class="steps-actions"><a class="button button-primary no-print" href="#lkpd" data-open-tab="lkpd">Lanjut ke LKPD digital <span aria-hidden="true">→</span></a></div>
     </section>
 
     <section id="simulasi" class="section-block" aria-labelledby="simulasi-title">
