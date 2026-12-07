@@ -197,8 +197,6 @@ h1 span { color: var(--green); }
 .timing-card p { margin: 3px 0 0; color: #765c32; font-size: 10px; }
 .worksheet-subsection { margin-top: 26px; }
 .worksheet-subsection > h3 { margin-bottom: 10px; }
-.instruction-list { display: grid; gap: 5px; padding: 11px 12px 11px 30px; margin: 0; color: #4e5f56; background: #f7f9f7; border: 1px solid #e5ece7; border-radius: 9px; font-size: 11px; line-height: 1.55; }
-.instruction-list li { padding-left: 3px; }
 .conversion-reminder { padding: 9px 11px; margin: 12px 0 0; color: #765c32; background: #fff8eb; border-radius: 7px; font-size: 10px; }
 .table-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 11px; }
 .table-heading > div { display: flex; align-items: start; gap: 10px; }
@@ -270,7 +268,12 @@ h1 span { color: var(--green); }
 .concept-note { padding: 12px 14px; margin-top: 18px; color: #4f5f56; background: #eff6f1; border: 1px solid #d9e8dd; border-radius: 8px; font-size: 10px; line-height: 1.55; }
 .concept-note strong { display: block; margin-bottom: 3px; color: var(--green-dark); }
 .concept-note p { margin: 0; }
+.group-analysis-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 4px; margin: 13px 0 8px; background: #f1f5f2; border: 1px solid var(--line); border-radius: 9px; }
+.group-analysis-tab { min-height: 38px; padding: 8px 12px; color: #5c6b63; background: transparent; border: 1px solid transparent; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.group-analysis-tab.is-active { color: var(--green-dark); background: #fff; border-color: #d7e6dc; box-shadow: 0 1px 4px rgba(32, 55, 43, .08); }
+.group-analysis-tab.is-assigned:not(.is-active) { border-color: #a8c9b2; }
 .group-question { padding: 13px 15px; margin-top: 10px; background: #fbfcfb; border: 1px solid #e1e9e3; border-radius: 9px; transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.group-question[hidden] { display: none; }
 .group-question.is-current { background: #f0f7f2; border-color: #72a887; box-shadow: 0 0 0 2px rgb(38 116 91 / 9%); }
 .group-question.is-locked { background: #f7f8f7; }
 .group-question textarea:disabled { color: #818b85; background: #f0f2f0; cursor: not-allowed; }
@@ -353,6 +356,8 @@ h1 span { color: var(--green); }
   .snapshot-bar > .button { width: 100%; }
   .capture-result { grid-column: auto; flex-wrap: wrap; margin-left: 0; }
   .worksheet-paper { padding: 18px 13px; }
+  .group-analysis-tabs { gap: 4px; padding: 3px; }
+  .group-analysis-tab { padding: 8px 4px; font-size: 10px; }
   .identity-grid { grid-template-columns: 1fr; }
   .identity-grid label { grid-template-columns: 94px minmax(0, 1fr); }
   .table-heading { align-items: start; flex-direction: column; }
@@ -557,13 +562,6 @@ h1 span { color: var(--green); }
       </div>
 
       <div class="worksheet-paper">
-        <div class="worksheet-subsection">
-          <h3>Petunjuk kerja</h3>
-          <ol class="instruction-list">
-            <li>Ubah hanya variabel tugas kelompokmu (Kelompok 1: A, Kelompok 2: T, Kelompok 3: vₘ); pertahankan variabel lainnya. Amati grafik posisi dan waktu, lalu tekan <strong>“Simpan percobaan + kedua grafik” satu kali</strong> agar kondisi, isian, dan foto grafik tersimpan pada baris yang sama. Ulangi sedikitnya lima kali. Di tabel, lengkapi λ, f, v, dan langkah hitung; nilai A, T, vₘ, serta foto grafik terisi otomatis.</li>
-          </ol>
-        </div>
-
         <div class="concept-note"><strong>Catatan konsep</strong><p>Simulasi ini memakai model gelombang sinus ideal (linear): A mengubah simpangan maksimum, tetapi tidak mengubah panjang gelombang, frekuensi, atau cepat rambat. Kelompok 3 mengubah kondisi medium; pada tali nyata, cepat rambat dapat berubah ketika tegangan tali berubah dengan massa per satuan panjang tetap.</p></div>
 
         <div class="worksheet-subsection observation-section">
@@ -591,8 +589,13 @@ h1 span { color: var(--green); }
         </div>
 
         <div class="worksheet-subsection analysis-section">
-          <div class="table-heading"><div><span class="section-number">3</span><div><h3>Analisis hasil per kelompok</h3><p>Jawab bagian yang sesuai dengan kelompokmu dalam bentuk uraian konsep. Perhitungan dikerjakan pada tabel pengamatan.</p></div></div></div>
-          <article class="group-question" data-group-question="1" aria-disabled="true">
+          <div class="table-heading"><div><span class="section-number">3</span><div><h3>Analisis hasil per kelompok</h3><p>Buka tab kelompokmu. Hanya jawaban untuk kelompok yang dipilih pada identitas yang dapat diisi.</p></div></div></div>
+          <div class="group-analysis-tabs" role="tablist" aria-label="Pertanyaan analisis per kelompok">
+            <button id="group-analysis-tab-1" class="group-analysis-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="group-analysis-panel-1" data-group-tab="1">Kelompok 1</button>
+            <button id="group-analysis-tab-2" class="group-analysis-tab" type="button" role="tab" aria-selected="false" aria-controls="group-analysis-panel-2" data-group-tab="2" tabindex="-1">Kelompok 2</button>
+            <button id="group-analysis-tab-3" class="group-analysis-tab" type="button" role="tab" aria-selected="false" aria-controls="group-analysis-panel-3" data-group-tab="3" tabindex="-1">Kelompok 3</button>
+          </div>
+          <article id="group-analysis-panel-1" class="group-question is-current" data-group-question="1" role="tabpanel" aria-labelledby="group-analysis-tab-1" aria-disabled="true" tabindex="0">
             <div class="group-question-heading"><span>Kelompok 1</span><strong>Pengaruh amplitudo A</strong></div>
             <p class="question-lock" hidden>Pilih Kelompok 1 pada identitas untuk mengisi bagian ini.</p>
             <div class="question-field">
@@ -607,7 +610,7 @@ h1 span { color: var(--green); }
               <textarea id="answer-analysisA" data-answer="analysisA" data-answer-group="1" rows="8" placeholder="Tuliskan analisis nomor 1–4. Perhitungan sudah dikerjakan pada tabel." disabled></textarea>
             </div>
           </article>
-          <article class="group-question" data-group-question="2" aria-disabled="true">
+          <article id="group-analysis-panel-2" class="group-question" data-group-question="2" role="tabpanel" aria-labelledby="group-analysis-tab-2" aria-disabled="true" tabindex="0" hidden>
             <div class="group-question-heading"><span>Kelompok 2</span><strong>Pengaruh periode T</strong></div>
             <p class="question-lock" hidden>Pilih Kelompok 2 pada identitas untuk mengisi bagian ini.</p>
             <div class="question-field">
@@ -622,7 +625,7 @@ h1 span { color: var(--green); }
               <textarea id="answer-analysisB" data-answer="analysisB" data-answer-group="2" rows="8" placeholder="Tuliskan analisis nomor 1–4. Perhitungan sudah dikerjakan pada tabel." disabled></textarea>
             </div>
           </article>
-          <article class="group-question" data-group-question="3" aria-disabled="true">
+          <article id="group-analysis-panel-3" class="group-question" data-group-question="3" role="tabpanel" aria-labelledby="group-analysis-tab-3" aria-disabled="true" tabindex="0" hidden>
             <div class="group-question-heading"><span>Kelompok 3</span><strong>Pengaruh kondisi medium vₘ</strong></div>
             <p class="question-lock" hidden>Pilih Kelompok 3 pada identitas untuk mengisi bagian ini.</p>
             <div class="question-field">
