@@ -771,14 +771,15 @@
             <div class="snapshot-content">
               <p>A = ${escapeHtml(formatNumber(snapshot.A))} m</p><p>T = ${escapeHtml(formatNumber(snapshot.T))} s</p>
               ${Number.isFinite(snapshot.mediumSpeed ?? snapshot.v) ? `<p>vₘ = ${escapeHtml(formatNumber(snapshot.mediumSpeed ?? snapshot.v))} m/s (kondisi medium)</p>` : ""}
-              <div class="snapshot-actions"><button class="mini-button" type="button" data-action="restore" data-index="${index}">Lihat grafik kondisi ini</button><button class="mini-button danger" type="button" data-action="delete" data-index="${index}">Hapus baris</button></div>
+              <div class="snapshot-actions"><button class="mini-button" type="button" data-action="restore" data-index="${index}">Lihat grafik kondisi ini</button></div>
             </div>
           </details>
           <span class="snapshot-empty">Nilai A, T, dan vₘ dari percobaan ini terisi otomatis pada tabel.</span>
+          <button class="mini-button danger row-delete-button" type="button" data-action="delete" data-index="${index}" aria-label="Hapus seluruh data dan grafik percobaan ${index + 1}">Hapus data &amp; grafik</button>
           <button class="check-button" type="button" data-action="check" data-index="${index}">Periksa</button>
           ${trial.feedback ? `<div class="feedback${trial.feedback.includes("perlu diperiksa") || trial.feedback.includes("Lengkapi") ? " is-error" : ""}" role="status">${trial.feedback}</div>` : ""}
         </td>` : `
-        <td class="snapshot-cell"><span class="snapshot-empty">Belum ada kondisi simulasi tersimpan.</span><button class="check-button" type="button" data-action="check" data-index="${index}">Periksa</button>${trial.feedback ? `<div class="feedback is-error" role="status">${trial.feedback}</div>` : ""}</td>`;
+        <td class="snapshot-cell"><span class="snapshot-empty">Belum ada kondisi simulasi tersimpan.</span><button class="mini-button danger row-delete-button" type="button" data-action="delete" data-index="${index}" aria-label="Hapus seluruh data dan grafik percobaan ${index + 1}">Hapus data &amp; grafik</button><button class="check-button" type="button" data-action="check" data-index="${index}">Periksa</button>${trial.feedback ? `<div class="feedback is-error" role="status">${trial.feedback}</div>` : ""}</td>`;
       const group = GROUP_CONFIGS[state.identity.kelompok];
       const groupParameter = group ? PARAMS.find((param) => param.key === group.variableKey) : null;
       const conditionValue = snapshot && group
@@ -902,7 +903,7 @@
   }
 
   function deleteTrial(index) {
-    if (!window.confirm(`Hapus baris percobaan ${index + 1} beserta kondisi dan isian pengamatannya?`)) return;
+    if (!window.confirm(`Hapus percobaan ${index + 1}? Semua isian pengamatan, langkah hitung, catatan, kondisi simulasi, dan foto grafik pada baris ini akan dihapus. Baris setelahnya bergeser ke atas.`)) return;
     state.trials.splice(index, 1);
     while (state.trials.length < MIN_TRIALS) state.trials.push(blankTrial());
     renderTrialRows();
@@ -1137,19 +1138,11 @@
     const answerKey = group === "1" ? "analysisA" : group === "2" ? "analysisB" : "analysisC";
     const textFrom = (selector) => document.querySelector(selector)?.textContent.trim() || "";
     const steps = Array.from(document.querySelectorAll("#lkpd .instruction-list li"), (item) => item.textContent.trim());
-    const readingGuide = Array.from(document.querySelectorAll("#lkpd .reading-grid > div"), (item) => ({
-      title: item.querySelector("strong")?.textContent.trim() || "",
-      text: item.querySelector("p")?.textContent.trim() || ""
-    }));
     return {
       identity: { ...state.identity },
       group,
       groupConfig: groupConfig ? { ...groupConfig } : null,
-      goal: textFrom("#lkpd .worksheet-info-grid > div:first-child p"),
-      materials: textFrom("#lkpd .worksheet-info-grid > div:nth-child(2) p"),
-      sequence: textFrom("#lkpd .timing-card p"),
       instructions: steps,
-      readingGuide,
       concept: textFrom("#lkpd .concept-note p"),
       trials: state.trials.map((trial) => ({
         snapshot: trial.snapshot ? { ...trial.snapshot } : null,
