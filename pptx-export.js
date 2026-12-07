@@ -171,29 +171,6 @@
     }
   }
 
-  function addReadingGuideSlide(pptx, payload) {
-    const slide = addPage(pptx, "Panduan membaca data", "Gunakan sumbu grafik dan rumus yang tercantum di tabel pengamatan");
-    const guides = payload.readingGuide || [];
-    const positions = [
-      { x: 0.72, y: 1.72 }, { x: 6.78, y: 1.72 },
-      { x: 0.72, y: 3.57 }, { x: 6.78, y: 3.57 }
-    ];
-    guides.forEach((item, index) => {
-      const pos = positions[index] || { x: 0.72, y: 1.72 + index * 1.6 };
-      roundRect(slide, pptx, pos.x, pos.y, 5.78, 1.48, index % 2 ? COLORS.paleBlue : COLORS.pale, COLORS.line);
-      text(slide, item.title, { x: pos.x + 0.22, y: pos.y + 0.18, w: 5.34, h: 0.32, fontSize: 14, bold: true, color: COLORS.deep });
-      text(slide, item.text, { x: pos.x + 0.22, y: pos.y + 0.59, w: 5.34, h: 0.72, fontSize: 12.5, color: COLORS.ink, valign: "top" });
-    });
-    text(slide, "Rumus pada tabel", { x: 0.78, y: 5.2, w: 2.2, h: 0.3, fontSize: 12.5, bold: true, color: COLORS.green });
-    text(slide, "λ = vₘ × T     f = 1/T     v = f × λ", { x: 3.0, y: 5.14, w: 7.6, h: 0.42, fontSize: 19.5, bold: true, color: COLORS.blue, align: "center" });
-    if (payload.concept) {
-      roundRect(slide, pptx, 0.76, 5.72, 11.82, 0.7, COLORS.pale);
-      text(slide, "Catatan konsep", { x: 0.96, y: 5.84, w: 1.55, h: 0.28, fontSize: 10.5, bold: true, color: COLORS.green });
-      text(slide, payload.concept, { x: 2.48, y: 5.8, w: 9.86, h: 0.52, fontSize: 10.5, color: COLORS.ink });
-    }
-    text(slide, "A, λ dalam meter (m) · T dalam sekon (s) · f dalam hertz (Hz) · v dalam meter per sekon (m/s)", { x: 0.78, y: 6.57, w: 11.8, h: 0.26, fontSize: 9.5, color: COLORS.muted, align: "center" });
-  }
-
   function addIdentitySlide(pptx, payload) {
     const slide = addPage(pptx, "LKPD Eksperimen Gelombang", "Membaca grafik dan tabel dari simulasi digital");
     const identity = payload.identity || {};
@@ -206,11 +183,11 @@
     roundRect(slide, pptx, 0.74, 4.02, 11.78, 1.02, COLORS.pale);
     text(slide, "Tugas kelompok", { x: 0.98, y: 4.19, w: 2.25, h: 0.28, fontSize: 12, bold: true, color: COLORS.green });
     text(slide, (payload.groupConfig || {}).tableTask || "Pilih kelompok pada identitas", { x: 3.08, y: 4.15, w: 9.12, h: 0.45, fontSize: 15, bold: true, color: COLORS.deep });
-    const infoY = 5.35;
-    text(slide, "Tujuan kegiatan", { x: 0.78, y: infoY, w: 5.3, h: 0.3, fontSize: 14, bold: true, color: COLORS.deep });
-    text(slide, payload.goal || "—", { x: 0.78, y: infoY + 0.39, w: 5.55, h: 0.92, fontSize: 11.5, color: COLORS.ink, valign: "top" });
-    text(slide, "Alat dan bahan", { x: 6.68, y: infoY, w: 5.3, h: 0.3, fontSize: 14, bold: true, color: COLORS.deep });
-    text(slide, payload.materials || "—", { x: 6.68, y: infoY + 0.39, w: 5.7, h: 0.92, fontSize: 11.5, color: COLORS.ink, valign: "top" });
+    if (payload.concept) {
+      roundRect(slide, pptx, 0.74, 5.38, 11.78, 1.18, COLORS.pale);
+      text(slide, "Catatan konsep", { x: 0.98, y: 5.55, w: 1.55, h: 0.28, fontSize: 10.5, bold: true, color: COLORS.green });
+      text(slide, payload.concept, { x: 2.58, y: 5.5, w: 9.6, h: 0.86, fontSize: 10.5, color: COLORS.ink, valign: "mid" });
+    }
   }
 
   function addObservationSlide(pptx, payload) {
@@ -381,7 +358,6 @@
     pptx.theme = { headFontFace: FONT, bodyFontFace: FONT, lang: "id-ID" };
     addIdentitySlide(pptx, payload);
     addInstructionSlide(pptx, payload);
-    addReadingGuideSlide(pptx, payload);
     addObservationSlide(pptx, payload);
     addCalculationSlide(pptx, payload);
     const trials = payload.trials || [];
