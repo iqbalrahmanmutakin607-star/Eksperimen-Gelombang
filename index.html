@@ -83,6 +83,14 @@ h1 span { color: var(--green); }
 .hero-foot { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 22px; margin-top: 34px; border-top: 1px solid #d8e5dc; }
 .hero-foot > div { display: flex; align-items: center; gap: 10px; color: #586a60; font-size: 12px; font-weight: 600; }
 .step-number { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; color: var(--green); background: #fff; border: 1px solid #d6e6dc; border-radius: 50%; font-size: 10px; font-weight: 750; }
+.experiment-steps { padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.experiment-steps .section-heading { margin-bottom: 14px; }
+.work-step-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; padding: 0; margin: 0; list-style: none; }
+.work-step-list li { display: flex; align-items: start; gap: 11px; padding: 13px; background: #f7f9f7; border: 1px solid #e5ece7; border-radius: 10px; }
+.work-step-list li:last-child { grid-column: 1 / -1; }
+.work-step-list strong { display: block; color: #34483c; font-size: 12px; }
+.work-step-list p { margin: 3px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.steps-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
 .section-block { margin-top: 48px; scroll-margin-top: 82px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
 .section-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.15; letter-spacing: -.04em; }
@@ -203,6 +211,8 @@ h1 span { color: var(--green); }
 .timing-card p { margin: 3px 0 0; color: #765c32; font-size: 10px; }
 .worksheet-subsection { margin-top: 26px; }
 .worksheet-subsection > h3 { margin-bottom: 10px; }
+.worksheet-step-connection { padding: 10px 12px; margin: 0 0 12px; color: #4d5e54; background: #f1f6f2; border-radius: 8px; font-size: 10px; }
+.worksheet-step-connection a { color: var(--green-dark); font-weight: 740; text-underline-offset: 2px; }
 .instruction-list { display: grid; gap: 8px; padding-left: 22px; margin: 0; color: #4e5f56; font-size: 11px; }
 .instruction-list li { padding-left: 3px; }
 .reading-guide { padding: 18px; background: #f7f9f7; border: 1px solid #e6ece8; border-radius: 10px; }
@@ -320,6 +330,8 @@ h1 span { color: var(--green); }
   .result-grid { grid-template-columns: 1fr 1fr; }
   .result-card-note { grid-column: 1 / -1; min-height: 76px; }
   .quick-guide-grid { grid-template-columns: repeat(2, 1fr); }
+  .work-step-list { grid-template-columns: 1fr; }
+  .work-step-list li:last-child { grid-column: auto; }
   .time-strip { grid-template-columns: repeat(2, 1fr); }
   .time-strip > div:nth-child(2) { border-right: 0; }
   .time-strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -343,6 +355,8 @@ h1 span { color: var(--green); }
   .hero-wave { top: 20px; right: -16%; width: 70%; opacity: .2; }
   .hero-foot { grid-template-columns: 1fr; gap: 9px; margin-top: 25px; padding-top: 16px; }
   .section-block { margin-top: 37px; }
+  .experiment-steps { padding: 17px; }
+  .steps-actions .button { width: 100%; }
   .section-heading { align-items: start; flex-direction: column; }
   .section-heading-row { align-items: start; }
   .section-heading h2 { font-size: 27px; }
@@ -1427,8 +1441,13 @@ window.addEventListener('DOMContentLoaded', function () {
     link.addEventListener("click", (event) => {
       event.preventDefault();
       if (!hasStarted) return;
+      const targetId = link.hash ? decodeURIComponent(link.hash.slice(1)) : "";
       activateTab(link.dataset.openTab);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.requestAnimationFrame(() => {
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     });
   });
 
@@ -1718,6 +1737,20 @@ window.addEventListener('DOMContentLoaded', function () {
         <div class="capture-result"><p id="capture-status" class="capture-status" aria-live="polite">Atur variabel kelompok, lalu simpan percobaan untuk melampirkan kedua grafik.</p><a id="view-captured" class="capture-view-link" href="#lkpd" data-open-tab="lkpd" hidden>Lihat percobaan tersimpan di LKPD →</a></div>
       </div>
     </section>
+
+    <section id="langkah-pengerjaan" class="section-block experiment-steps" aria-labelledby="experiment-steps-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Panduan eksperimen</p><h2 id="experiment-steps-title">Langkah pengerjaan</h2><p class="section-intro">Ikuti urutan ini untuk setiap percobaan. Hasil kondisi dan foto grafik akan masuk ke baris LKPD yang sama.</p></div>
+      </div>
+      <ol class="work-step-list">
+        <li><span class="step-number">1</span><div><strong>Pastikan kelompokmu sudah dipilih</strong><p>Pengaturan simulasi akan membuka variabel yang menjadi tugas kelompokmu dan mengunci dua variabel lainnya.</p></div></li>
+        <li><span class="step-number">2</span><div><strong>Ubah satu variabel sesuai tugas</strong><p>Kelompok 1 mengubah A, Kelompok 2 mengubah T, dan Kelompok 3 mengubah vₘ. Amati grafik pada skala tetap.</p></div></li>
+        <li><span class="step-number">3</span><div><strong>Amati kedua grafik</strong><p>Gunakan penggeser waktu dan posisi bila perlu. Perhatikan perubahan gelombang serta penanda pada grafik posisi dan grafik waktu.</p></div></li>
+        <li><span class="step-number">4</span><div><strong>Simpan percobaan satu kali</strong><p>Tekan “Simpan percobaan + kedua grafik”. Kondisi variabel, nilai A, T, vₘ, dan kedua foto grafik otomatis masuk ke baris percobaan berikutnya di LKPD.</p></div></li>
+        <li><span class="step-number">5</span><div><strong>Ulangi, lalu lengkapi LKPD</strong><p>Lakukan sedikitnya lima percobaan. Di LKPD, isi λ, f, v, langkah hitung, dan analisis kelompokmu; A, T, dan vₘ sudah terisi otomatis.</p></div></li>
+      </ol>
+      <div class="steps-actions"><a class="button button-primary no-print" href="#lkpd" data-open-tab="lkpd">Lanjut ke LKPD digital <span aria-hidden="true">→</span></a></div>
+    </section>
     </div>
 
     <div id="tab-lkpd" class="tab-panel" role="tabpanel" aria-labelledby="tab-button-lkpd" tabindex="0" hidden>
@@ -1739,6 +1772,7 @@ window.addEventListener('DOMContentLoaded', function () {
         </div>
 
         <div class="worksheet-subsection">
+          <p class="worksheet-step-connection">Untuk panduan urutan penggunaan simulasi, <a href="#langkah-pengerjaan" data-open-tab="eksperimen">buka Langkah pengerjaan di tab Eksperimen →</a></p>
           <h3>Petunjuk kerja</h3>
           <ol class="instruction-list">
             <li>Bekerjalah dalam kelompok. Bagi peran untuk mengoperasikan simulasi, membaca grafik/tabel, mencatat, dan memeriksa hitungan. Peran dapat dirangkap.</li>
