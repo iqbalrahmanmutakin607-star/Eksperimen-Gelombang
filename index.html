@@ -1,0 +1,1871 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta name="description" content="Simulasi gelombang dan LKPD digital untuk membaca grafik, mencatat data, dan memeriksa perhitungan.">
+  <title>Eksperimen Gelombang | LKPD Digital</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #24332d;
+  --muted: #66756e;
+  --paper: #ffffff;
+  --canvas: #f4f6f3;
+  --line: #dfe6e1;
+  --line-dark: #c9d5cd;
+  --green: #26745b;
+  --green-dark: #1a5b45;
+  --green-pale: #e9f3ed;
+  --blue: #39779a;
+  --blue-pale: #eaf3f7;
+  --amber: #a96918;
+  --amber-pale: #fff4df;
+  --red: #a8443d;
+  --shadow: 0 12px 36px rgba(32, 55, 43, .06);
+  font-family: "Aptos", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.55; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 3px solid #77a991; outline-offset: 3px; }
+.skip-link { position: fixed; z-index: 100; top: 8px; left: 8px; padding: 10px 14px; transform: translateY(-150%); background: var(--ink); color: #fff; border-radius: 8px; }
+.skip-link:focus { transform: translateY(0); }
+.site-header { position: sticky; z-index: 20; top: 0; background: rgba(250, 252, 250, .96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1240px; min-height: 66px; padding: 0 28px; margin: 0 auto; }
+.brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 730; letter-spacing: -.02em; white-space: nowrap; }
+.brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; color: var(--green); background: var(--green-pale); }
+.brand-mark svg { width: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.header-inner nav { display: flex; align-items: center; gap: 8px; }
+.main-tabs { padding: 4px; background: #edf1ed; border: 1px solid var(--line); border-radius: 10px; }
+.main-tabs[hidden] { display: none; }
+.main-tab { min-width: 125px; padding: 8px 16px; color: var(--muted); background: transparent; border: 0; border-radius: 7px; font-size: 13px; font-weight: 680; }
+.main-tab:hover { color: var(--green-dark); }
+.main-tab.is-active { color: var(--green-dark); background: #fff; box-shadow: 0 1px 4px rgba(32, 55, 43, .1); }
+.tab-panel[hidden] { display: none; }
+.page-shell { max-width: 1240px; padding: 28px; margin: 0 auto; }
+.start-screen { max-width: 790px; padding: clamp(24px, 5vw, 48px); margin: 34px auto 50px; }
+.start-screen h1 { margin-bottom: 12px; font-size: clamp(32px, 4.5vw, 46px); }
+.start-intro { max-width: 610px; margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+.start-identity-grid { padding-bottom: 12px; }
+.start-button { min-width: 210px; margin-top: 4px; }
+.panel, .control-card, .graph-card, .worksheet-paper, .objective-card, .guide-card, .save-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.hero { position: relative; min-height: 350px; overflow: hidden; padding: 46px 52px 24px; background: #edf4ef; border-color: #e1ebe4; }
+.hero-copy { position: relative; z-index: 2; max-width: 570px; }
+.eyebrow { margin: 0 0 10px; color: var(--green); font-size: 11px; font-weight: 760; letter-spacing: .11em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 15px; font-size: clamp(36px, 5vw, 58px); line-height: 1.04; letter-spacing: -.055em; font-weight: 730; }
+h1 span { color: var(--green); }
+.lead { max-width: 510px; margin-bottom: 24px; color: #586a60; font-size: 17px; line-height: 1.6; }
+.hero-wave { position: absolute; top: 35px; right: -1%; width: 46%; height: 210px; opacity: .82; }
+.hero-wave svg { width: 100%; height: 100%; overflow: visible; }
+.hero-wave path { fill: none; stroke-linecap: round; }
+.wave-back { stroke: #a5c9b6; stroke-width: 2; }
+.wave-front { stroke: #4d9474; stroke-width: 3; }
+.button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; border: 1px solid transparent; border-radius: 9px; font-size: 13px; line-height: 1.2; font-weight: 690; text-decoration: none; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.button:not(:disabled):hover { transform: translateY(-1px); }
+.button-primary { color: #fff; background: var(--green); }
+.button-primary:not(:disabled):hover { background: var(--green-dark); }
+.button-secondary { color: var(--green-dark); background: #fff; border-color: #bfd3c7; }
+.button-secondary:not(:disabled):hover { background: var(--green-pale); }
+.button-quiet { color: #586a60; background: transparent; border-color: var(--line); }
+.button-quiet:not(:disabled):hover { background: #f3f6f3; }
+.button-danger { color: var(--red); background: #fff; border-color: #e5c5c1; }
+.button-danger:not(:disabled):hover { background: #fff4f3; }
+.hero-foot { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 22px; margin-top: 34px; border-top: 1px solid #d8e5dc; }
+.hero-foot > div { display: flex; align-items: center; gap: 10px; color: #586a60; font-size: 12px; font-weight: 600; }
+.step-number { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; color: var(--green); background: #fff; border: 1px solid #d6e6dc; border-radius: 50%; font-size: 10px; font-weight: 750; }
+.section-block { margin-top: 48px; scroll-margin-top: 82px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
+.section-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 34px); line-height: 1.15; letter-spacing: -.04em; }
+.section-intro { max-width: 730px; margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+.section-heading-row { align-items: center; }
+.offline-badge, .worksheet-tag { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 8px 11px; color: var(--green-dark); background: var(--green-pale); border-radius: 999px; font-size: 11px; font-weight: 700; }
+.offline-badge span { color: #3b9a6b; font-size: 8px; }
+.objective-card { display: flex; align-items: center; gap: 18px; padding: 21px 24px; }
+.objective-icon { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; color: var(--green); background: var(--green-pale); border-radius: 13px; font-size: 25px; }
+.objective-card p { max-width: 950px; margin: 0; color: #43544b; font-size: 15px; }
+.quick-guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.guide-card { min-height: 142px; padding: 17px 18px; box-shadow: none; }
+.guide-index { display: inline-block; min-width: 30px; margin-bottom: 11px; color: var(--green); font-size: 15px; font-weight: 760; }
+.guide-card h3 { margin-bottom: 5px; font-size: 14px; letter-spacing: -.01em; }
+.guide-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.time-strip { display: grid; grid-template-columns: 1fr 1.6fr 1.35fr; gap: 0; overflow: hidden; margin-top: 15px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.time-strip > div { display: flex; min-height: 66px; flex-direction: column; justify-content: center; padding: 10px 16px; border-right: 1px solid var(--line); }
+.time-strip > div:last-child { border-right: 0; }
+.time-strip span:last-child { color: var(--muted); font-size: 11px; }
+.time { color: var(--ink); font-size: 15px; font-weight: 740; }
+.time-presentation { background: #f0f5f8; }
+.simulation-layout { display: grid; grid-template-columns: minmax(255px, 310px) minmax(0, 1fr); align-items: start; gap: 18px; }
+.control-card { position: sticky; top: 82px; padding: 21px; }
+.card-heading { display: flex; align-items: start; gap: 11px; padding-bottom: 16px; margin-bottom: 5px; border-bottom: 1px solid var(--line); }
+.card-step { display: grid; width: 29px; height: 29px; flex: 0 0 auto; place-items: center; color: var(--green); background: var(--green-pale); border-radius: 9px; font-size: 10px; font-weight: 750; }
+.card-heading h3 { margin: 1px 0 3px; font-size: 15px; }
+.card-heading p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+.parameter-field { padding: 14px 0 10px; border-bottom: 1px solid #edf0ee; }
+.parameter-field label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 690; }
+.parameter-field label span { color: var(--muted); font-weight: 500; }
+.number-entry { display: flex; height: 40px; align-items: center; border: 1px solid var(--line-dark); border-radius: 8px; background: #fff; }
+.number-entry:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px #e4f0e8; }
+.number-entry input { width: 100%; min-width: 0; height: 100%; padding: 0 11px; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 14px; }
+.number-entry input:disabled { color: #7d8982; background: #f0f3f1; cursor: not-allowed; }
+.number-entry > span { padding: 0 11px; color: var(--muted); font-size: 12px; }
+.parameter-range, .graph-slider { display: block; width: 100%; height: 18px; margin: 8px 0 0; accent-color: var(--green); }
+.field-error { min-height: 15px; margin: 3px 0 0; color: var(--red); font-size: 10px; }
+.parameter-help { margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.parameter-field.invalid .number-entry { border-color: #cb7771; background: #fffafa; }
+.playback-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+.playback-controls .button { min-height: 38px; padding: 8px 11px; font-size: 11px; }
+.small-status { min-height: 18px; margin: 9px 0 0; color: var(--muted); font-size: 10px; }
+.units-note { display: grid; gap: 3px; padding: 11px 12px; margin-top: 12px; background: #f6f8f6; border-radius: 8px; }
+.units-note strong { color: #43544b; font-size: 10px; }
+.units-note span { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.group-setup-note { padding: 11px 12px; margin: 13px 0; background: #edf5ef; border: 1px solid #d8e8dc; border-radius: 8px; }
+.group-setup-note p { margin: 0; color: #43594b; font-size: 10px; line-height: 1.45; }
+.group-setup-note a, .identity-group-status a { display: inline-block; margin-top: 6px; color: var(--green-dark); font-size: 10px; font-weight: 740; text-underline-offset: 2px; }
+.simulation-main { display: grid; gap: 14px; min-width: 0; }
+.result-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 10px; }
+.result-card { min-height: 102px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.result-card > span { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; font-weight: 620; }
+.result-card strong { display: block; color: var(--green-dark); font-size: 23px; font-weight: 730; letter-spacing: -.03em; }
+.result-card small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+.result-card-note { background: #f6f8f6; }
+.result-card-note strong { color: #69786f; font-size: 14px; letter-spacing: 0; }
+.graph-card { min-width: 0; padding: 17px 19px 12px; box-shadow: none; }
+.graph-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
+.graph-kicker { color: var(--blue); font-size: 9px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.graph-heading h3 { margin: 2px 0 0; font-size: 15px; letter-spacing: -.02em; }
+.graph-equation { padding: 5px 9px; color: #42677a; background: var(--blue-pale); border-radius: 6px; font-size: 10px; font-weight: 670; }
+.graph-control { display: block; color: #4f6058; font-size: 11px; font-weight: 620; }
+.graph-control output { color: var(--green-dark); font-weight: 750; }
+.graph-control > span { color: var(--muted); font-weight: 500; }
+.graph-slider { height: 16px; margin: 2px 0 2px; }
+.chart-wrap { position: relative; min-height: 245px; }
+.chart { display: none; width: 100%; height: auto; min-height: 245px; overflow: visible; }
+.chart-wrap.is-ready .chart { display: block; }
+.chart-wrap.is-ready .empty-chart { display: none; }
+.empty-chart { display: grid; min-height: 245px; place-items: center; padding: 22px; margin: 0; color: var(--muted); background: #f8faf8; border: 1px dashed #d7e1da; border-radius: 9px; text-align: center; font-size: 13px; }
+.graph-caption { margin: 2px 0 0; color: var(--muted); font-size: 10px; }
+.grid-line { stroke: #e8eeea; stroke-width: 1; }
+.axis-line { stroke: #819188; stroke-width: 1.2; }
+.wave-line { fill: none; stroke: #347c61; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.wave-dot { fill: #347c61; stroke: #fff; stroke-width: 2; }
+.tick-text, .axis-label, .marker-label, .legend-label { font-family: inherit; fill: #64736b; }
+.tick-text { font-size: 11px; }
+.axis-label { fill: #34453c; font-size: 12px; font-weight: 650; }
+.marker-line { stroke: #ca8a3e; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.marker-line-blue { stroke: #5b8eaa; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.marker-label { fill: #946023; font-size: 11px; font-weight: 720; }
+.marker-label-blue { fill: #456f84; font-size: 11px; font-weight: 720; }
+.marker-arrow { stroke: #c58538; stroke-width: 1.5; fill: none; }
+.legend-label { font-size: 11px; }
+.model-note { display: flex; gap: 13px; padding: 15px 17px; background: #f3f7f4; border: 1px solid #e0eae3; border-radius: 11px; }
+.model-symbol { display: grid; width: 33px; height: 33px; flex: 0 0 auto; place-items: center; color: var(--green); background: #fff; border-radius: 9px; font-size: 19px; }
+.model-note strong { font-size: 12px; }
+.model-note p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+.model-note .formula-large { color: var(--ink); font-family: Cambria, "Times New Roman", serif; font-size: 18px; }
+.snapshot-bar { display: grid; grid-template-columns: minmax(250px, 1fr) auto; align-items: center; gap: 12px 18px; padding: 17px 19px; margin-top: 15px; background: #edf4ef; border: 1px solid #dce9df; border-radius: 12px; }
+.snapshot-copy { display: flex; align-items: start; gap: 11px; }
+.snapshot-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; color: var(--green); background: #fff; border-radius: 9px; font-size: 20px; }
+.snapshot-bar strong { font-size: 12px; }
+.snapshot-bar p { max-width: 660px; margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+.capture-result { display: flex; grid-column: 1 / -1; align-items: baseline; gap: 12px; margin: -4px 0 0 43px; }
+.capture-status { min-height: 17px; margin: 0; color: var(--green-dark); font-size: 10px; }
+.capture-view-link { flex: 0 0 auto; color: var(--green-dark); font-size: 10px; font-weight: 740; text-decoration: underline; text-underline-offset: 2px; }
+.worksheet-paper { padding: 29px 32px 32px; }
+.worksheet-title-row { display: flex; justify-content: space-between; align-items: start; gap: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+.worksheet-title-row h3 { margin: 0 0 2px; font-size: 16px; }
+.worksheet-title-row p { margin: 0; color: var(--muted); font-size: 11px; }
+.paper-mark { padding: 7px 10px; color: var(--green); background: var(--green-pale); border-radius: 7px; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.identity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; padding: 17px 0 19px; }
+.identity-grid label { display: grid; grid-template-columns: 105px minmax(0, 1fr); align-items: center; gap: 10px; color: #46564e; font-size: 11px; font-weight: 650; }
+.identity-grid input, .identity-grid select, .observation-table input, .observation-table textarea, .calculation-table input, .question-field textarea, .conclusion-section textarea { width: 100%; min-width: 65px; padding: 8px 9px; color: var(--ink); background: #fff; border: 1px solid #d7e1da; border-radius: 6px; font-size: 12px; }
+.identity-grid input, .identity-grid select { height: 36px; }
+.identity-grid input::placeholder, input::placeholder { color: #9ba8a0; }
+.identity-group-status { padding: 10px 12px; margin: -7px 0 16px; background: #f1f6f2; border-radius: 8px; }
+.identity-group-status p { margin: 0; color: #4d5e54; font-size: 10px; line-height: 1.45; }
+.worksheet-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.worksheet-info-grid > div { padding-right: 22px; }
+.worksheet-info-grid > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+.worksheet-info-grid h3, .worksheet-subsection > h3, .conclusion-section h3 { margin: 0 0 6px; font-size: 14px; }
+.worksheet-info-grid p { margin: 0; color: #53635a; font-size: 11px; line-height: 1.55; }
+.timing-card { display: flex; align-items: center; gap: 15px; padding: 14px 16px; margin-top: 16px; background: var(--amber-pale); border: 1px solid #f0e0bf; border-radius: 10px; }
+.timing-clock { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; color: #90601f; background: #fff; border-radius: 50%; font-size: 16px; font-weight: 780; }
+.timing-card strong { color: #63481f; font-size: 12px; }
+.timing-card p { margin: 3px 0 0; color: #765c32; font-size: 10px; }
+.worksheet-subsection { margin-top: 26px; }
+.worksheet-subsection > h3 { margin-bottom: 10px; }
+.instruction-list { display: grid; gap: 8px; padding-left: 22px; margin: 0; color: #4e5f56; font-size: 11px; }
+.instruction-list li { padding-left: 3px; }
+.reading-guide { padding: 18px; background: #f7f9f7; border: 1px solid #e6ece8; border-radius: 10px; }
+.reading-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.reading-grid > div { padding: 10px 12px; background: #fff; border: 1px solid #e8eeea; border-radius: 8px; }
+.reading-grid strong { display: block; margin-bottom: 4px; font-size: 10px; }
+.reading-grid p { margin: 0; color: var(--muted); font-size: 10px; }
+.conversion-reminder { padding: 9px 11px; margin: 12px 0 0; color: #765c32; background: #fff8eb; border-radius: 7px; font-size: 10px; }
+.table-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 11px; }
+.table-heading > div { display: flex; align-items: start; gap: 10px; }
+.table-heading h3 { margin: 0 0 2px; font-size: 14px; }
+.table-heading p { margin: 0; color: var(--muted); font-size: 10px; }
+.section-number { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; color: var(--green); background: var(--green-pale); border-radius: 8px; font-size: 11px; font-weight: 780; }
+.table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line-dark); border-radius: 8px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+.data-table caption { padding: 10px 11px; color: #4d5e54; background: #f3f6f3; text-align: left; font-size: 10px; font-weight: 700; }
+.data-table th { min-width: 105px; padding: 9px 8px; color: #43544b; background: #edf3ee; border: 1px solid #dce5de; text-align: left; vertical-align: bottom; font-size: 9px; line-height: 1.35; font-weight: 720; }
+.data-table th:first-child { min-width: 42px; }
+.observation-table th:nth-child(2) { min-width: 150px; }
+.observation-table th:nth-child(4), .observation-table th:nth-child(6), .observation-table th:nth-child(7), .observation-table th:nth-child(8) { min-width: 135px; }
+.observation-table th small { display: block; margin-top: 4px; color: #52685b; font-size: 8px; font-weight: 650; }
+.observation-table th:nth-child(9) { min-width: 210px; }
+.observation-table th:last-child { min-width: 180px; }
+.data-table td { padding: 7px; background: #fff; border: 1px solid #e2e9e4; vertical-align: top; }
+.data-table tbody tr:nth-child(even) td { background: #fbfcfb; }
+.data-table td:first-child { color: var(--muted); text-align: center; font-weight: 740; }
+.data-table input, .data-table textarea { min-height: 33px; padding: 6px 7px; font-size: 10px; }
+.data-table textarea { min-height: 54px; resize: vertical; }
+.observation-note textarea { min-height: 75px; }
+.observation-note-hint { display: block; margin: 4px 0 7px; color: #78867e; font-size: 8px; line-height: 1.4; }
+.photo-gallery { display: grid; gap: 7px; }
+.photo-item { overflow: hidden; padding: 5px; background: #f5f8f6; border: 1px solid #dce7df; border-radius: 7px; }
+.photo-item a { display: block; color: var(--green-dark); text-decoration: none; font-size: 8px; font-weight: 680; }
+.photo-item img { display: block; width: 100%; max-width: 240px; height: auto; margin: 4px 0; border: 1px solid #dbe3dd; border-radius: 4px; }
+.photo-item small { display: block; color: var(--muted); font-size: 8px; }
+.data-table input[data-field="lambda"], .data-table input[data-field="f"], .data-table input[data-field="v"] { min-width: 72px; }
+.auto-filled-cell { background: #f7faf7 !important; }
+.auto-value { display: inline-block; min-width: 42px; padding: 6px 7px; color: var(--green-dark); background: #edf5ef; border-radius: 5px; font-weight: 720; }
+.snapshot-cell { min-width: 165px; }
+.snapshot-empty { color: #89958e; font-size: 9px; }
+.snapshot-cell details { margin-bottom: 5px; }
+.snapshot-cell summary { color: var(--green-dark); cursor: pointer; font-size: 9px; font-weight: 720; }
+.snapshot-content { padding-top: 7px; }
+.snapshot-content p { margin: 2px 0; color: #56665d; font-size: 9px; }
+.trial-condition-cell { min-width: 220px; }
+.trial-task-label { padding: 6px 7px; margin-bottom: 5px; color: #365744; background: #edf5ef; border-radius: 5px; font-size: 9px; line-height: 1.4; font-weight: 700; }
+.trial-task-label.is-unassigned { color: #7b8680; background: #f1f3f1; }
+.trial-condition-cell input:disabled { background: #f2f4f2; cursor: not-allowed; }
+.snapshot-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.mini-button { min-height: 28px; padding: 5px 7px; color: var(--green-dark); background: #f1f7f3; border: 1px solid #d4e3d9; border-radius: 6px; font-size: 9px; font-weight: 680; }
+.mini-button:hover { background: #e5f1e9; }
+.mini-button.danger { color: var(--red); background: #fff8f7; border-color: #ecd4d0; }
+.check-button { width: 100%; min-height: 30px; margin-top: 5px; padding: 5px; color: #fff; background: var(--green); border: 0; border-radius: 6px; font-size: 9px; font-weight: 710; }
+.check-button:hover { background: var(--green-dark); }
+.feedback { max-width: 210px; padding: 7px; margin-top: 6px; color: #53635a; background: #f2f6f3; border-left: 3px solid #91b7a0; border-radius: 0 5px 5px 0; font-size: 9px; line-height: 1.45; }
+.feedback.is-error { color: #8d3833; background: #fff4f2; border-left-color: #cb7771; }
+.feedback p { margin: 0 0 4px; }
+.feedback p:last-child { margin-bottom: 0; }
+.table-footnote, .unit-check { padding: 10px 12px; margin: 9px 0 0; color: #5b675f; background: #f4f7f4; border-radius: 7px; font-size: 10px; }
+.calculation-table th { min-width: 120px; }
+.calculation-table th:nth-child(3), .calculation-table th:nth-child(6) { min-width: 190px; }
+.calculation-table td { min-width: 75px; color: #53635a; text-align: center; font-size: 10px; }
+.calculation-table td.step-cell { min-width: 190px; text-align: left; }
+.calculation-table td.step-cell input { width: 100%; min-width: 170px; }
+.calculation-table .empty-ref { color: #a3aea7; }
+.question-field { display: grid; gap: 7px; margin-top: 12px; }
+.question-field > span { color: #44554c; font-size: 11px; }
+.question-field > p { margin: 0; color: #44554c; font-size: 10px; line-height: 1.45; font-weight: 650; }
+.question-field > label { color: #44554c; font-size: 10px; font-weight: 720; }
+.analysis-prompts { display: grid; gap: 7px; padding-left: 20px; margin: 0; color: #4e5f56; font-size: 10px; line-height: 1.5; }
+.analysis-prompts li { padding-left: 2px; }
+.question-field b { margin-right: 4px; color: var(--green); }
+.question-field textarea, .conclusion-section textarea { min-height: 78px; resize: vertical; line-height: 1.5; }
+.group-question .question-field textarea { min-height: 145px; }
+.concept-note { padding: 12px 14px; margin-top: 18px; color: #4f5f56; background: #eff6f1; border: 1px solid #d9e8dd; border-radius: 8px; font-size: 10px; line-height: 1.55; }
+.concept-note strong { display: block; margin-bottom: 3px; color: var(--green-dark); }
+.concept-note p { margin: 0; }
+.group-question { padding: 13px 15px; margin-top: 10px; background: #fbfcfb; border: 1px solid #e1e9e3; border-radius: 9px; transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.group-question.is-current { background: #f0f7f2; border-color: #72a887; box-shadow: 0 0 0 2px rgb(38 116 91 / 9%); }
+.group-question.is-locked { background: #f7f8f7; }
+.group-question textarea:disabled { color: #818b85; background: #f0f2f0; cursor: not-allowed; }
+.question-lock { margin: 8px 0 0; color: #7a6550; font-size: 9px; font-weight: 650; }
+.group-question-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.group-question-heading > span { padding: 4px 7px; color: var(--green-dark); background: #e4f0e7; border-radius: 5px; font-size: 9px; font-weight: 780; }
+.group-question-heading > strong { color: var(--ink); font-size: 11px; }
+.group-question .question-field { margin-top: 10px; }
+.group-print-note { margin: 10px 0 0; color: var(--muted); font-size: 9px; }
+.conclusion-section { padding: 17px; background: #f7f9f7; border: 1px solid #e4ebe6; border-radius: 10px; }
+.conclusion-section p { margin-bottom: 9px; color: var(--muted); font-size: 10px; }
+.presentation-card { display: flex; align-items: center; gap: 15px; padding: 16px 18px; margin-top: 22px; background: var(--blue-pale); border: 1px solid #d7e7ef; border-radius: 10px; }
+.presentation-time { display: flex; width: 48px; height: 48px; flex: 0 0 auto; flex-direction: column; align-items: center; justify-content: center; color: #3d6e85; background: #fff; border-radius: 10px; font-size: 16px; line-height: 1.05; font-weight: 780; }
+.presentation-time span { margin-top: 3px; font-size: 8px; font-weight: 650; }
+.presentation-card h3 { margin: 0 0 3px; font-size: 13px; }
+.presentation-card p { margin: 0; color: #587183; font-size: 10px; }
+.save-section { margin-bottom: 30px; }
+.save-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 23px; }
+.save-info { display: flex; align-items: start; gap: 12px; }
+.save-lock { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; color: var(--green); background: var(--green-pale); border-radius: 10px; font-size: 19px; }
+.save-info strong { display: block; margin: 1px 0 3px; font-size: 12px; }
+.save-info p { max-width: 530px; margin: 0; color: var(--muted); font-size: 10px; }
+.save-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
+.save-actions .button { min-height: 39px; padding: 8px 11px; font-size: 11px; }
+.site-footer { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0 22px; color: #829087; border-top: 1px solid var(--line); font-size: 10px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 950px) {
+  .header-inner { flex-wrap: wrap; gap: 4px 14px; padding: 9px 20px; }
+  .header-inner nav { width: auto; justify-content: space-between; gap: 2px; }
+  .main-tab { min-width: 110px; padding: 7px 11px; font-size: 11px; }
+  .page-shell { padding: 20px; }
+  .hero { padding: 37px 34px 21px; }
+  .hero-wave { right: -10%; width: 50%; opacity: .5; }
+  .simulation-layout { grid-template-columns: minmax(220px, 270px) minmax(0, 1fr); gap: 12px; }
+  .control-card { padding: 16px; }
+  .result-grid { grid-template-columns: 1fr 1fr; }
+  .result-card-note { grid-column: 1 / -1; min-height: 76px; }
+  .quick-guide-grid { grid-template-columns: repeat(2, 1fr); }
+  .time-strip { grid-template-columns: repeat(2, 1fr); }
+  .time-strip > div:nth-child(2) { border-right: 0; }
+  .time-strip > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .worksheet-paper { padding: 24px; }
+  .save-card { align-items: start; flex-direction: column; }
+  .save-actions { justify-content: start; }
+}
+
+@media (max-width: 680px) {
+  body { font-size: 15px; }
+  .header-inner { padding: 8px 14px; }
+  .brand { font-size: 13px; }
+  .header-inner nav { overflow-x: auto; justify-content: start; }
+  .main-tabs { display: flex; width: 100%; }
+  .main-tab { flex: 1 1 50%; min-width: 0; font-size: 11px; }
+  .page-shell { padding: 13px; }
+  .hero { min-height: 0; padding: 29px 22px 18px; }
+  .hero-copy { max-width: 100%; }
+  h1 { font-size: 37px; }
+  .lead { max-width: 430px; font-size: 14px; }
+  .hero-wave { top: 20px; right: -16%; width: 70%; opacity: .2; }
+  .hero-foot { grid-template-columns: 1fr; gap: 9px; margin-top: 25px; padding-top: 16px; }
+  .section-block { margin-top: 37px; }
+  .section-heading { align-items: start; flex-direction: column; }
+  .section-heading-row { align-items: start; }
+  .section-heading h2 { font-size: 27px; }
+  .objective-card { align-items: start; padding: 17px; }
+  .objective-card p { font-size: 13px; }
+  .guide-card { min-height: 0; padding: 14px; }
+  .time-strip { grid-template-columns: 1fr 1fr; }
+  .time-strip > div { min-height: 70px; padding: 9px 11px; }
+  .time-strip span:last-child { font-size: 10px; }
+  .simulation-layout { grid-template-columns: 1fr; }
+  .control-card { position: static; }
+  .simulation-main { gap: 11px; }
+  .result-card { min-height: 90px; padding: 12px; }
+  .result-card strong { font-size: 20px; }
+  .graph-card { padding: 14px 12px 11px; }
+  .chart-wrap, .empty-chart { min-height: 210px; }
+  .chart { min-height: 210px; }
+  .snapshot-bar { grid-template-columns: 1fr; align-items: start; }
+  .snapshot-bar > .button { width: 100%; }
+  .capture-result { grid-column: auto; flex-wrap: wrap; margin-left: 0; }
+  .worksheet-paper { padding: 18px 13px; }
+  .identity-grid { grid-template-columns: 1fr; }
+  .identity-grid label { grid-template-columns: 94px minmax(0, 1fr); }
+  .worksheet-info-grid { grid-template-columns: 1fr; gap: 13px; }
+  .worksheet-info-grid > div { padding-right: 0; }
+  .worksheet-info-grid > div + div { padding-top: 12px; padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+  .reading-grid { grid-template-columns: 1fr; gap: 8px; }
+  .table-heading { align-items: start; flex-direction: column; }
+  .table-heading > .button { align-self: stretch; }
+  .timing-card, .presentation-card { align-items: start; }
+  .presentation-time { width: 42px; height: 42px; }
+  .save-actions { width: 100%; }
+  .save-actions .button { width: 100%; }
+  .site-footer { flex-direction: column; gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  :root { --ink: #111; --muted: #444; --line: #aaa; }
+  body { background: #fff; color: #111; font-size: 10pt; }
+  .no-print, .site-header, .hero .button, .parameter-range, .graph-slider, .save-actions, #add-trial, .check-button, .snapshot-actions { display: none !important; }
+  .tab-panel[hidden] { display: block !important; }
+  .page-shell { max-width: none; padding: 0; }
+  .panel, .control-card, .graph-card, .worksheet-paper, .objective-card, .guide-card, .save-card { box-shadow: none; }
+  .hero { min-height: auto; padding: 17mm 15mm 8mm; }
+  .hero-wave { opacity: .35; }
+  .hero-foot { margin-top: 12mm; }
+  .section-block { margin-top: 10mm; break-inside: auto; }
+  .section-heading { break-after: avoid; }
+  .simulation-layout { grid-template-columns: 0.8fr 2fr; }
+  .control-card { position: static; }
+  .simulation-main { display: grid; }
+  .graph-card, .model-note, .objective-card, .guide-card, .timing-card, .presentation-card, .save-card { break-inside: avoid; }
+  .chart-wrap, .chart, .empty-chart { min-height: 0; }
+  .chart { display: block !important; }
+  .empty-chart { min-height: 32mm; }
+  .snapshot-bar { display: none; }
+  .worksheet-paper { padding: 8mm; }
+  .worksheet-subsection { break-inside: auto; }
+  .table-scroll { overflow: visible; border-color: #888; }
+  .data-table { font-size: 7pt; }
+  .data-table th, .data-table td { padding: 4px; border-color: #999; }
+  .data-table th { font-size: 6.5pt; }
+  .data-table input, .data-table textarea, .identity-grid input, .identity-grid select, .question-field textarea, .conclusion-section textarea { min-height: 22px; padding: 3px 5px; color: #111; border-color: #999; background: transparent; font-size: 7pt; }
+  .data-table textarea { min-height: 28px; }
+  .identity-grid { grid-template-columns: 1fr 1fr; }
+  .worksheet-info-grid, .reading-grid { break-inside: avoid; }
+  .snapshot-cell details > .snapshot-content { display: block !important; }
+  .snapshot-cell summary { list-style: none; }
+  .snapshot-cell summary::-webkit-details-marker { display: none; }
+  .photo-item { break-inside: avoid; }
+  .photo-item img { max-width: 130px; }
+  .save-section { break-before: auto; }
+  .site-footer { color: #555; }
+  a { text-decoration: none; }
+  textarea { resize: none; }
+}
+
+</style>
+  <script>
+window.addEventListener('DOMContentLoaded', function () {
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "lkpd-eksperimen-gelombang-v1";
+  const MIN_TRIALS = 5;
+  const MAX_PHOTO_LENGTH = 600000;
+  const FIXED_GRAPH = Object.freeze({ positionMax: 10, timeMax: 10, displacementMax: 2, wavelengthMin: 0.5, wavelengthMax: 5, periodMin: 0.5, periodMax: 5 });
+  const PARAMS = [
+    { key: "A", label: "Amplitudo, A", unit: "m", baseMin: 0.01, baseMax: 2 },
+    { key: "T", label: "Periode, T", unit: "s", baseMin: FIXED_GRAPH.periodMin, baseMax: FIXED_GRAPH.periodMax },
+    { key: "mediumSpeed", label: "Cepat rambat acuan medium, vₘ", unit: "m/s", baseMin: 0.1, baseMax: 10 }
+  ];
+  const GROUP_CONFIGS = Object.freeze({
+    "1": { variableKey: "A", variableLabel: "amplitudo A", tableTask: "Ubah A · T tetap 2 s · vₘ tetap 1 m/s", valuePrompt: "Nilai A yang dicoba (m)", fixedSummary: "T = 2 s dan vₘ = 1 m/s", defaults: { A: "1", T: "2", mediumSpeed: "1" } },
+    "2": { variableKey: "T", variableLabel: "periode T", tableTask: "Ubah T · A tetap 1 m · vₘ tetap 1 m/s", valuePrompt: "Nilai T yang dicoba (s)", fixedSummary: "A = 1 m dan vₘ = 1 m/s", defaults: { A: "1", T: "2", mediumSpeed: "1" } },
+    "3": { variableKey: "mediumSpeed", variableLabel: "kondisi medium vₘ", tableTask: "Ubah vₘ · A tetap 1 m · T tetap 2 s", valuePrompt: "Nilai vₘ yang dicoba (m/s)", fixedSummary: "A = 1 m dan T = 2 s", defaults: { A: "1", T: "2", mediumSpeed: "1" } }
+  });
+  const OBSERVATION_FIELDS = [
+    ["lambda", "Panjang gelombang, λ"],
+    ["f", "Frekuensi, f"],
+    ["v", "Cepat rambat, v"]
+  ];
+  const idNumber = new Intl.NumberFormat("id-ID", { maximumSignificantDigits: 5 });
+
+  function blankTrial() {
+    return {
+      snapshot: null,
+      condition: "",
+      readings: { A: "", lambda: "", T: "", f: "", v: "", note: "" },
+      calculations: { fStep: "", vStep: "" },
+      photos: [],
+      autoNote: "",
+      manualNote: "",
+      feedback: ""
+    };
+  }
+
+  function freshState() {
+    return {
+      version: 1,
+      identity: { nama: "", kelas: "", kelompok: "", tanggal: "" },
+      sim: { inputs: { A: "", T: "", mediumSpeed: "" }, selectedTime: 0, selectedPosition: 0 },
+      trials: Array.from({ length: MIN_TRIALS }, blankTrial),
+      answers: { analysisA: "", analysisB: "", analysisC: "", conclusion: "" }
+    };
+  }
+
+  function stringValue(value) {
+    return typeof value === "string" ? value : (value == null ? "" : String(value));
+  }
+
+  function removeGeneratedNote(note, generated) {
+    const text = stringValue(note);
+    if (!generated) return text.trim();
+    return text.replace(generated, "").replace(/^[\s·•,;|—-]+|[\s·•,;|—-]+$/g, "").trim();
+  }
+
+  function cleanTrial(value) {
+    const trial = blankTrial();
+    if (!value || typeof value !== "object") return trial;
+    if (value.snapshot && typeof value.snapshot === "object") {
+      const snapshot = {};
+      ["A", "lambda", "T", "f", "v", "mediumSpeed", "selectedTime", "selectedPosition"].forEach((key) => {
+        const n = Number(value.snapshot[key]);
+        if (Number.isFinite(n) && n >= 0) snapshot[key] = n;
+      });
+      if (["A", "lambda", "T", "f", "v"].every((key) => Number.isFinite(snapshot[key]) && snapshot[key] > 0)) {
+        trial.snapshot = snapshot;
+      }
+    }
+    trial.condition = stringValue(value.condition);
+    if (value.readings && typeof value.readings === "object") {
+      Object.keys(trial.readings).forEach((key) => { trial.readings[key] = stringValue(value.readings[key]); });
+    }
+    if (value.calculations && typeof value.calculations === "object") {
+      Object.keys(trial.calculations).forEach((key) => { trial.calculations[key] = stringValue(value.calculations[key]); });
+    }
+    trial.feedback = stringValue(value.feedback);
+    trial.autoNote = stringValue(value.autoNote);
+    trial.manualNote = value.manualNote === undefined
+      ? removeGeneratedNote(trial.readings.note, trial.autoNote)
+      : stringValue(value.manualNote);
+    if (Array.isArray(value.photos)) {
+      trial.photos = value.photos.filter((photo) => photo && (photo.kind === "position" || photo.kind === "time")
+        && typeof photo.dataUrl === "string"
+        && photo.dataUrl.length <= MAX_PHOTO_LENGTH
+        && photo.dataUrl.startsWith("data:image/jpeg;base64,"))
+        .slice(-2)
+        .map((photo) => ({
+          kind: photo.kind,
+          dataUrl: photo.dataUrl,
+          capturedAt: stringValue(photo.capturedAt),
+          mediumSpeed: Number.isFinite(Number(photo.mediumSpeed)) ? Number(photo.mediumSpeed) : null,
+          selectedTime: Number.isFinite(Number(photo.selectedTime)) ? Number(photo.selectedTime) : 0,
+          selectedPosition: Number.isFinite(Number(photo.selectedPosition)) ? Number(photo.selectedPosition) : 0
+        }));
+    }
+    return trial;
+  }
+
+  function loadState() {
+    const state = freshState();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!saved || typeof saved !== "object") return state;
+      if (saved.identity && typeof saved.identity === "object") {
+        Object.keys(state.identity).forEach((key) => { state.identity[key] = stringValue(saved.identity[key]); });
+      }
+      if (saved.sim && typeof saved.sim === "object") {
+        if (saved.sim.inputs && typeof saved.sim.inputs === "object") {
+          ["A", "T"].forEach((key) => { state.sim.inputs[key] = stringValue(saved.sim.inputs[key]); });
+          if (saved.sim.inputs.mediumSpeed != null && saved.sim.inputs.mediumSpeed !== "") {
+            state.sim.inputs.mediumSpeed = stringValue(saved.sim.inputs.mediumSpeed);
+          } else {
+            const oldLambda = parsePositive(saved.sim.inputs.lambda);
+            const oldPeriod = parsePositive(saved.sim.inputs.T);
+            if (oldLambda != null && oldPeriod != null && Number.isFinite(oldLambda / oldPeriod)) {
+              state.sim.inputs.mediumSpeed = String(oldLambda / oldPeriod);
+            }
+          }
+        }
+        const time = Number(saved.sim.selectedTime);
+        const position = Number(saved.sim.selectedPosition);
+        state.sim.selectedTime = Number.isFinite(time) && time >= 0 ? time : 0;
+        state.sim.selectedPosition = Number.isFinite(position) && position >= 0 ? position : 0;
+      }
+      if (Array.isArray(saved.trials)) state.trials = saved.trials.map(cleanTrial);
+      while (state.trials.length < MIN_TRIALS) state.trials.push(blankTrial());
+      if (saved.answers && typeof saved.answers === "object") {
+        Object.keys(state.answers).forEach((key) => { state.answers[key] = stringValue(saved.answers[key]); });
+      }
+    } catch (_) {
+      return state;
+    }
+    return state;
+  }
+
+  let state = loadState();
+  let lastValid = null;
+  let saveTimer = 0;
+  let animationFrame = 0;
+  let animationStartMs = 0;
+  let animationStartTime = 0;
+  let animationTime = 0;
+  let isPlaying = false;
+  let isSavingExperiment = false;
+  let hasStarted = false;
+  let storageFailed = false;
+  let activeSliderKey = null;
+
+  const el = (id) => document.getElementById(id);
+  const obsRows = el("observation-rows");
+  const calcRows = el("calculation-rows");
+  const saveStatus = el("save-status");
+  const playButton = el("play-button");
+  const pauseButton = el("pause-button");
+
+  function parsePositive(raw) {
+    const text = stringValue(raw).trim().replace(/\s+/g, "").replace(",", ".");
+    if (!text || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text)) return null;
+    const value = Number(text);
+    return Number.isFinite(value) && value > 0 ? value : null;
+  }
+
+  function formatNumber(value) {
+    if (!Number.isFinite(value)) return "—";
+    const abs = Math.abs(value);
+    if (abs !== 0 && (abs >= 1e7 || abs < 1e-4)) {
+      return new Intl.NumberFormat("id-ID", { notation: "scientific", maximumSignificantDigits: 4 }).format(value);
+    }
+    return idNumber.format(value);
+  }
+
+  function escapeHtml(value) {
+    return stringValue(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  }
+
+  function persistNow(explicit = false) {
+    window.clearTimeout(saveTimer);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      storageFailed = false;
+      saveStatus.textContent = explicit ? "Perubahan tersimpan di browser pada perangkat ini." : "Perubahan tersimpan otomatis di browser pada perangkat ini.";
+    } catch (_) {
+      storageFailed = true;
+      saveStatus.textContent = "Penyimpanan browser tidak tersedia. Cetak LKPD agar jawabanmu tetap tersimpan.";
+    }
+  }
+
+  function queueSave() {
+    if (!storageFailed) saveStatus.textContent = "Menyimpan perubahan…";
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => persistNow(false), 260);
+  }
+
+  function announce(message) {
+    el("live-announcement").textContent = message;
+  }
+
+  function setFieldError(key, message) {
+    const field = document.querySelector(`.parameter-field[data-param="${key}"]`);
+    field.classList.toggle("invalid", Boolean(message));
+    el(`error-${key}`).textContent = message;
+    el(`input-${key}`).setAttribute("aria-invalid", message ? "true" : "false");
+  }
+
+  function parameterBounds(param, values) {
+    let min = param.baseMin;
+    let max = param.baseMax;
+    if (param.key === "T" && Number.isFinite(values.mediumSpeed) && values.mediumSpeed > 0) {
+      min = Math.max(min, FIXED_GRAPH.wavelengthMin / values.mediumSpeed);
+      max = Math.min(max, FIXED_GRAPH.wavelengthMax / values.mediumSpeed);
+    } else if (param.key === "mediumSpeed" && Number.isFinite(values.T) && values.T > 0) {
+      min = Math.max(min, FIXED_GRAPH.wavelengthMin / values.T);
+      max = Math.min(max, FIXED_GRAPH.wavelengthMax / values.T);
+    }
+    if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) return { min: param.baseMin, max: param.baseMax };
+    return { min, max };
+  }
+
+  function updateRangeForParameter(param, value, bounds) {
+    const range = el(`range-${param.key}`);
+    const min = bounds.min;
+    const max = bounds.max;
+    range.min = String(min);
+    range.max = String(max);
+    range.step = "any";
+    range.value = String(Math.min(max, Math.max(min, value)));
+    range.disabled = false;
+  }
+
+  function updateRangeHints(values) {
+    const periodBounds = parameterBounds(PARAMS.find((param) => param.key === "T"), values);
+    const mediumBounds = parameterBounds(PARAMS.find((param) => param.key === "mediumSpeed"), values);
+    el("range-hint-T").textContent = `Rentang saat ini ${formatNumber(periodBounds.min)}–${formatNumber(periodBounds.max)} s agar λ tetap terbaca pada grafik posisi.`;
+    el("range-hint-mediumSpeed").textContent = `Rentang saat ini ${formatNumber(mediumBounds.min)}–${formatNumber(mediumBounds.max)} m/s untuk T yang dipilih.`;
+  }
+
+  function updateGroupQuestionAccess() {
+    const selected = state.identity.kelompok;
+    document.querySelectorAll("[data-group-question]").forEach((card) => {
+      const active = card.dataset.groupQuestion === selected && Boolean(GROUP_CONFIGS[selected]);
+      const textarea = card.querySelector("textarea[data-answer]");
+      const lock = card.querySelector(".question-lock");
+      card.classList.toggle("is-current", active);
+      card.classList.toggle("is-locked", !active);
+      card.setAttribute("aria-disabled", String(!active));
+      if (textarea) textarea.disabled = !active;
+      if (lock) lock.hidden = active;
+    });
+    const conclusion = document.querySelector('[data-answer="conclusion"]');
+    if (conclusion) conclusion.disabled = !GROUP_CONFIGS[selected];
+  }
+
+  function updateGroupDependentFields() {
+    const hasGroup = Boolean(GROUP_CONFIGS[state.identity.kelompok]);
+    obsRows.querySelectorAll("input[data-field], textarea[data-field]").forEach((input) => { input.disabled = !hasGroup; });
+    obsRows.querySelectorAll('button[data-action="check"]').forEach((button) => { button.disabled = !hasGroup; });
+    calcRows.querySelectorAll("input[data-calc-field]").forEach((input) => { input.disabled = !hasGroup; });
+    el("add-trial").disabled = !hasGroup;
+    updateGroupQuestionAccess();
+  }
+
+  function updateGroupParameterAccess() {
+    const config = GROUP_CONFIGS[state.identity.kelompok];
+    PARAMS.forEach(({ key }) => {
+      const editable = Boolean(config && config.variableKey === key);
+      el(`input-${key}`).disabled = !editable;
+      if (!editable) el(`range-${key}`).disabled = true;
+    });
+  }
+
+  function updateGroupStatus() {
+    const config = GROUP_CONFIGS[state.identity.kelompok];
+    const simNote = el("group-simulation-note");
+    const identityNote = el("identity-group-status");
+    const identityLink = el("group-identity-link");
+    const startButton = el("start-experiment");
+    const groupBadge = el("worksheet-group-tag");
+    if (!config) {
+      simNote.textContent = "Pilih kelompok pada identitas LKPD sebelum memulai eksperimen.";
+      identityNote.textContent = "Pilih kelompok untuk mengaktifkan tombol mulai.";
+      identityLink.hidden = false;
+      startButton.disabled = true;
+      groupBadge.textContent = "Kelompok —";
+      return;
+    }
+    const groupName = `Kelompok ${state.identity.kelompok}`;
+    simNote.textContent = `${groupName}: ubah hanya ${config.variableLabel}. Nilai awal A = 1 m, T = 2 s, vₘ = 1 m/s. Nilai tetap: ${config.fixedSummary}.`;
+    identityNote.textContent = `${groupName} dipilih. Tekan “Mulai eksperimen” untuk masuk ke metode eksperimen.`;
+    identityLink.hidden = true;
+    startButton.disabled = false;
+    groupBadge.textContent = groupName;
+  }
+
+  function applyGroupSelection(groupKey) {
+    const config = GROUP_CONFIGS[groupKey];
+    state.sim.inputs = config ? { ...config.defaults } : { A: "", T: "", mediumSpeed: "" };
+    PARAMS.forEach(({ key }) => { el(`input-${key}`).value = state.sim.inputs[key]; });
+    state.sim.selectedTime = 0;
+    state.sim.selectedPosition = 0;
+    animationTime = 0;
+    lastValid = null;
+    updateGroupStatus();
+    renderTrialRows();
+    renderCalculationRows();
+    updateGroupDependentFields();
+    updateSimulation();
+    queueSave();
+  }
+
+  function groupHasWork() {
+    const trialsHaveWork = state.trials.some((trial) => Boolean(trial.snapshot || trial.photos.length || trial.condition.trim() || trial.feedback)
+      || Object.values(trial.readings).some((value) => stringValue(value).trim() !== "")
+      || Object.values(trial.calculations).some((value) => stringValue(value).trim() !== ""));
+    return trialsHaveWork || Object.values(state.answers).some((value) => stringValue(value).trim() !== "");
+  }
+
+  function clearGroupWork() {
+    state.trials = Array.from({ length: MIN_TRIALS }, blankTrial);
+    state.answers = { analysisA: "", analysisB: "", analysisC: "", conclusion: "" };
+    Object.entries(state.answers).forEach(([key, value]) => {
+      const answerField = document.querySelector(`[data-answer="${key}"]`);
+      if (answerField) answerField.value = value;
+    });
+  }
+
+  function showEmptyCharts(message) {
+    ["position-chart-wrap", "time-chart-wrap"].forEach((id) => {
+      const wrap = el(id);
+      wrap.classList.remove("is-ready");
+      const empty = wrap.querySelector(".empty-chart");
+      empty.textContent = message;
+      const svg = wrap.querySelector("svg");
+      svg.innerHTML = "";
+      svg.removeAttribute("viewBox");
+    });
+    el("time-slider").disabled = true;
+    el("position-slider").disabled = true;
+    el("time-output").textContent = "—";
+    el("position-output").textContent = "—";
+  }
+
+  function niceStep(maximum, divisions = 5) {
+    const raw = maximum / divisions;
+    if (!Number.isFinite(raw) || raw <= 0) return maximum;
+    const power = Math.pow(10, Math.floor(Math.log10(raw)));
+    if (!Number.isFinite(power) || power <= 0) return raw;
+    const fraction = raw / power;
+    const nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 2.5 ? 2.5 : fraction <= 5 ? 5 : 10;
+    const step = nice * power;
+    return Number.isFinite(step) && step > 0 ? step : raw;
+  }
+
+  function chartSvg(kind, values, selectedTime, selectedPosition) {
+    const width = 800;
+    const height = 300;
+    const margin = { left: 68, right: 23, top: 29, bottom: 50 };
+    const plotWidth = width - margin.left - margin.right;
+    const plotHeight = height - margin.top - margin.bottom;
+    const yMax = FIXED_GRAPH.displacementMax;
+    const xMax = kind === "position" ? FIXED_GRAPH.positionMax : FIXED_GRAPH.timeMax;
+    const x = (value) => margin.left + (value / xMax) * plotWidth;
+    const y = (value) => margin.top + ((yMax - value) / (2 * yMax)) * plotHeight;
+    const yStep = niceStep(yMax * 2, 5);
+    const xStep = niceStep(xMax, 6);
+    const parts = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img">`];
+    parts.push(`<title>${kind === "position" ? "Grafik simpangan terhadap posisi" : "Grafik simpangan terhadap waktu"}</title>`);
+
+    for (let i = 0; i <= 5; i += 1) {
+      const ratio = i / 5;
+      const px = margin.left + ratio * plotWidth;
+      const value = xMax * ratio;
+      parts.push(`<line class="grid-line" x1="${px}" y1="${margin.top}" x2="${px}" y2="${margin.top + plotHeight}"/>`);
+      parts.push(`<text class="tick-text" x="${px}" y="${height - 26}" text-anchor="middle">${escapeHtml(formatNumber(value))}</text>`);
+    }
+    for (let i = -2; i <= 2; i += 1) {
+      const value = yMax * (i / 2);
+      const py = y(value);
+      parts.push(`<line class="grid-line" x1="${margin.left}" y1="${py}" x2="${margin.left + plotWidth}" y2="${py}"/>`);
+      parts.push(`<text class="tick-text" x="${margin.left - 10}" y="${py + 4}" text-anchor="end">${escapeHtml(formatNumber(value))}</text>`);
+    }
+    parts.push(`<line class="axis-line" x1="${margin.left}" y1="${y(0)}" x2="${margin.left + plotWidth}" y2="${y(0)}"/>`);
+    parts.push(`<line class="axis-line" x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${margin.top + plotHeight}"/>`);
+
+    const sampleCount = 500;
+    let path = "";
+    for (let i = 0; i <= sampleCount; i += 1) {
+      const q = xMax * (i / sampleCount);
+      const displacement = kind === "position"
+        ? values.A * Math.sin((2 * Math.PI * (q / values.lambda)) - (2 * Math.PI * (selectedTime / values.T)))
+        : values.A * Math.sin((2 * Math.PI * (selectedPosition / values.lambda)) - (2 * Math.PI * (q / values.T)));
+      const px = kind === "position" ? x(q) : x(q);
+      path += `${i === 0 ? "M" : "L"}${px.toFixed(2)},${y(displacement).toFixed(2)} `;
+    }
+    parts.push(`<path class="wave-line" d="${path.trim()}"/>`);
+
+    if (kind === "position") {
+      let peakPosition = (values.lambda / 4 + (selectedTime / values.T) * values.lambda) % values.lambda;
+      if (peakPosition < values.lambda * 1e-12) peakPosition = values.lambda;
+      const peakX = x(peakPosition);
+      const peakY = y(values.A);
+      const zeroY = y(0);
+      const lambdaEnd = x(peakPosition + values.lambda);
+      const lambdaY = y(-1.65);
+      parts.push(`<line class="marker-line" x1="${peakX}" y1="${zeroY}" x2="${peakX}" y2="${lambdaY}"/>`);
+      parts.push(`<line class="marker-line" x1="${lambdaEnd}" y1="${zeroY}" x2="${lambdaEnd}" y2="${lambdaY}"/>`);
+      parts.push(`<line class="marker-arrow" x1="${peakX}" y1="${zeroY - 2}" x2="${peakX}" y2="${peakY + 3}"/>`);
+      parts.push(`<path class="marker-arrow" d="M${peakX - 4},${zeroY - 2} L${peakX},${zeroY - 7} L${peakX + 4},${zeroY - 2} M${peakX - 4},${peakY + 3} L${peakX},${peakY + 8} L${peakX + 4},${peakY + 3}"/>`);
+      parts.push(`<text class="marker-label" x="${peakX + 7}" y="${(peakY + zeroY) / 2}" text-anchor="start">A</text>`);
+      parts.push(`<line class="marker-arrow" x1="${peakX + 2}" y1="${lambdaY}" x2="${lambdaEnd - 2}" y2="${lambdaY}"/>`);
+      parts.push(`<path class="marker-arrow" d="M${peakX + 2},${lambdaY - 4} L${peakX - 3},${lambdaY} L${peakX + 2},${lambdaY + 4} M${lambdaEnd - 2},${lambdaY - 4} L${lambdaEnd + 3},${lambdaY} L${lambdaEnd - 2},${lambdaY + 4}"/>`);
+      parts.push(`<text class="marker-label" x="${(peakX + lambdaEnd) / 2}" y="${lambdaY + 15}" text-anchor="middle">λ</text>`);
+      const selectedX = x(selectedPosition);
+      parts.push(`<line class="marker-line-blue" x1="${selectedX}" y1="${margin.top}" x2="${selectedX}" y2="${margin.top + plotHeight}"/>`);
+      parts.push(`<circle class="wave-dot" cx="${selectedX}" cy="${y(values.A * Math.sin((2 * Math.PI * (selectedPosition / values.lambda)) - (2 * Math.PI * (selectedTime / values.T))))}" r="5"/>`);
+      parts.push(`<line x1="${width - 173}" y1="16" x2="${width - 153}" y2="16" class="marker-line"/><text class="legend-label" x="${width - 147}" y="20">A dan λ</text>`);
+      parts.push(`<line x1="${width - 82}" y1="16" x2="${width - 62}" y2="16" class="marker-line-blue"/><text class="legend-label" x="${width - 56}" y="20">posisi x</text>`);
+      parts.push(`<text class="axis-label" x="${margin.left + plotWidth / 2}" y="${height - 4}" text-anchor="middle">Posisi, x (m)</text>`);
+    } else {
+      const periodX1 = x(0);
+      const periodX2 = x(values.T);
+      const periodY = y(-1.65);
+      parts.push(`<line class="marker-line" x1="${periodX1}" y1="${margin.top}" x2="${periodX1}" y2="${periodY}"/>`);
+      parts.push(`<line class="marker-line" x1="${periodX2}" y1="${margin.top}" x2="${periodX2}" y2="${periodY}"/>`);
+      parts.push(`<line class="marker-arrow" x1="${periodX1 + 3}" y1="${periodY}" x2="${periodX2 - 3}" y2="${periodY}"/>`);
+      parts.push(`<path class="marker-arrow" d="M${periodX1 + 3},${periodY - 4} L${periodX1 - 2},${periodY} L${periodX1 + 3},${periodY + 4} M${periodX2 - 3},${periodY - 4} L${periodX2 + 2},${periodY} L${periodX2 - 3},${periodY + 4}"/>`);
+      parts.push(`<text class="marker-label" x="${(periodX1 + periodX2) / 2}" y="${periodY + 15}" text-anchor="middle">T</text>`);
+      const currentX = x(selectedTime % xMax);
+      const currentYValue = values.A * Math.sin((2 * Math.PI * (selectedPosition / values.lambda)) - (2 * Math.PI * ((selectedTime % values.T) / values.T)));
+      parts.push(`<line class="marker-line-blue" x1="${currentX}" y1="${margin.top}" x2="${currentX}" y2="${margin.top + plotHeight}"/>`);
+      parts.push(`<circle class="wave-dot" cx="${currentX}" cy="${y(currentYValue)}" r="5"/>`);
+      parts.push(`<line x1="${width - 99}" y1="16" x2="${width - 79}" y2="16" class="marker-line"/><text class="legend-label" x="${width - 73}" y="20">periode T</text>`);
+      parts.push(`<line x1="${width - 190}" y1="16" x2="${width - 170}" y2="16" class="marker-line-blue"/><text class="legend-label" x="${width - 164}" y="20">waktu dipilih</text>`);
+      parts.push(`<text class="axis-label" x="${margin.left + plotWidth / 2}" y="${height - 4}" text-anchor="middle">Waktu, t (s)</text>`);
+    }
+    parts.push(`<text class="axis-label" transform="translate(16 ${margin.top + plotHeight / 2}) rotate(-90)" text-anchor="middle">Simpangan, y (m)</text>`);
+    parts.push("</svg>");
+    return parts.join("");
+  }
+
+  function drawCharts(values, selectedTime = animationTime, selectedPosition = state.sim.selectedPosition) {
+    const positionWrap = el("position-chart-wrap");
+    const timeWrap = el("time-chart-wrap");
+    positionWrap.classList.add("is-ready");
+    timeWrap.classList.add("is-ready");
+    el("position-chart").outerHTML = chartSvg("position", values, selectedTime, selectedPosition).replace("<svg xmlns=", '<svg id="position-chart" class="chart" aria-label="Grafik simpangan terhadap posisi" xmlns=');
+    el("time-chart").outerHTML = chartSvg("time", values, selectedTime, selectedPosition).replace("<svg xmlns=", '<svg id="time-chart" class="chart" aria-label="Grafik simpangan terhadap waktu" xmlns=');
+    el("time-output").textContent = formatNumber(selectedTime);
+    el("position-output").textContent = formatNumber(selectedPosition);
+  }
+
+  function styledSvgCopy(svg) {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    const originals = [svg, ...svg.querySelectorAll("*")];
+    const copies = [clone, ...clone.querySelectorAll("*")];
+    const properties = ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "font-family", "font-size", "font-weight", "text-anchor"];
+    originals.forEach((original, index) => {
+      const computed = window.getComputedStyle(original);
+      const inline = copies[index].getAttribute("style") || "";
+      const declarations = properties.map((property) => `${property}:${computed.getPropertyValue(property)}`).join(";");
+      copies[index].setAttribute("style", `${inline}${inline ? ";" : ""}${declarations}`);
+    });
+    return clone;
+  }
+
+  async function graphToPhoto(svg, kind, trialNumber, values, selectedTime, selectedPosition) {
+    const svgMarkup = new XMLSerializer().serializeToString(styledSvgCopy(svg));
+    const imageUrl = URL.createObjectURL(new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" }));
+    try {
+      const imageElement = new Image();
+      await new Promise((resolve, reject) => {
+        imageElement.onload = resolve;
+        imageElement.onerror = () => reject(new Error("Grafik tidak dapat disiapkan sebagai foto."));
+        imageElement.src = imageUrl;
+      });
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 525;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Peramban tidak dapat menyiapkan gambar grafik.");
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#24332d";
+      context.font = "600 22px Segoe UI, Arial, sans-serif";
+      const graphTitle = kind === "position" ? "Grafik simpangan terhadap posisi (y terhadap x)" : "Grafik simpangan terhadap waktu (y terhadap t)";
+      context.fillText(`Percobaan ${trialNumber} · ${graphTitle}`, 24, 30);
+      context.fillStyle = "#66756e";
+      context.font = "15px Segoe UI, Arial, sans-serif";
+      const graphContext = kind === "position"
+        ? `A = ${formatNumber(values.A)} m · T = ${formatNumber(values.T)} s · vₘ = ${formatNumber(values.mediumSpeed)} m/s · waktu = ${formatNumber(selectedTime)} s`
+        : `A = ${formatNumber(values.A)} m · T = ${formatNumber(values.T)} s · vₘ = ${formatNumber(values.mediumSpeed)} m/s · posisi = ${formatNumber(selectedPosition)} m`;
+      context.fillText(graphContext, 24, 54);
+      context.drawImage(imageElement, 0, 65, canvas.width, 450);
+      return canvas.toDataURL("image/jpeg", 0.9);
+    } finally {
+      URL.revokeObjectURL(imageUrl);
+    }
+  }
+
+  function generatedPhotoNote(photos) {
+    const positionPhoto = photos.find((photo) => photo.kind === "position");
+    const timePhoto = photos.find((photo) => photo.kind === "time");
+    const notes = [];
+    if (positionPhoto) notes.push(`grafik posisi (y terhadap x), pada waktu ${formatNumber(positionPhoto.selectedTime)} s`);
+    if (timePhoto) notes.push(`grafik waktu (y terhadap t), pada posisi ${formatNumber(timePhoto.selectedPosition)} m`);
+    const mediumPhoto = photos.find((photo) => Number.isFinite(photo.mediumSpeed));
+    const medium = mediumPhoto ? `Kondisi medium vₘ = ${formatNumber(mediumPhoto.mediumSpeed)} m/s. ` : "";
+    return notes.length ? `${medium}Foto ${notes.join("; foto ")}. Gambar grafik terlampir.` : "";
+  }
+
+  async function snapshotNextTrial() {
+    if (!lastValid) {
+      el("capture-status").textContent = "Masukkan nilai A, T, dan vₘ yang valid sebelum menyimpan percobaan.";
+      announce(el("capture-status").textContent);
+      return;
+    }
+    const saveButton = el("save-snapshot");
+    if (isSavingExperiment) return;
+    isSavingExperiment = true;
+    saveButton.disabled = true;
+    el("capture-status").textContent = "Menyimpan kondisi dan menyiapkan kedua grafik…";
+    const capturedValues = { ...lastValid };
+    const selectedTime = isPlaying ? animationTime : state.sim.selectedTime;
+    const selectedPosition = state.sim.selectedPosition;
+    let index = state.trials.findIndex((trial) => !trial.snapshot
+      || !trial.photos.some((photo) => photo.kind === "position")
+      || !trial.photos.some((photo) => photo.kind === "time"));
+    const createTrial = index < 0;
+    if (createTrial) index = state.trials.length;
+    const savingGroup = state.identity.kelompok;
+    try {
+      const [positionDataUrl, timeDataUrl] = await Promise.all([
+        graphToPhoto(el("position-chart"), "position", index + 1, capturedValues, selectedTime, selectedPosition),
+        graphToPhoto(el("time-chart"), "time", index + 1, capturedValues, selectedTime, selectedPosition)
+      ]);
+      if (positionDataUrl.length > MAX_PHOTO_LENGTH || timeDataUrl.length > MAX_PHOTO_LENGTH) {
+        throw new Error("Ukuran foto grafik terlalu besar untuk disimpan di perangkat ini.");
+      }
+      if (state.identity.kelompok !== savingGroup) {
+        throw new Error("Kelompok berubah saat penyimpanan berlangsung. Ulangi simpan percobaan.");
+      }
+
+      if (createTrial) state.trials.push(blankTrial());
+      const trial = state.trials[index];
+      const previousAutoNote = trial.autoNote;
+      const capturedAt = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+      trial.snapshot = {
+        A: capturedValues.A,
+        lambda: capturedValues.lambda,
+        T: capturedValues.T,
+        mediumSpeed: capturedValues.mediumSpeed,
+        f: capturedValues.f,
+        v: capturedValues.v,
+        selectedTime,
+        selectedPosition
+      };
+      trial.photos = [
+        { kind: "position", dataUrl: positionDataUrl, capturedAt, mediumSpeed: capturedValues.mediumSpeed, selectedTime, selectedPosition },
+        { kind: "time", dataUrl: timeDataUrl, capturedAt, mediumSpeed: capturedValues.mediumSpeed, selectedTime, selectedPosition }
+      ];
+      trial.autoNote = generatedPhotoNote(trial.photos);
+      if (!trial.manualNote && previousAutoNote) trial.manualNote = removeGeneratedNote(trial.readings.note, previousAutoNote);
+      trial.readings.note = [trial.manualNote.trim(), trial.autoNote].filter(Boolean).join("\n");
+      trial.feedback = "";
+      state.sim.selectedTime = selectedTime;
+      animationTime = selectedTime;
+      renderTrialRows();
+      renderCalculationRows();
+      persistNow(true);
+      el("view-captured").hidden = false;
+      el("capture-status").textContent = storageFailed
+        ? `Percobaan ${index + 1} sudah terisi, tetapi browser gagal menyimpan data di perangkat. Cetak LKPD agar tidak hilang.`
+        : `Pengaturan dan kedua grafik tersimpan pada LKPD · Percobaan ${index + 1}. Isian hasil pengamatan tetap untuk dikerjakan.`;
+      announce(el("capture-status").textContent);
+      document.querySelector(`tr[data-row="${index}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (error) {
+      el("capture-status").textContent = error instanceof Error ? error.message : "Percobaan dan kedua grafik tidak dapat disimpan.";
+      announce(el("capture-status").textContent);
+    } finally {
+      isSavingExperiment = false;
+      saveButton.disabled = !lastValid;
+    }
+  }
+
+  function updateSimulation() {
+    if (isPlaying) stopPlayback(true);
+    if (!GROUP_CONFIGS[state.identity.kelompok]) {
+      lastValid = null;
+      updateGroupStatus();
+      updateGroupParameterAccess();
+      PARAMS.forEach(({ key }) => setFieldError(key, ""));
+      ["time-slider", "position-slider", "reset-button", "save-snapshot"].forEach((id) => { el(id).disabled = true; });
+      playButton.disabled = true;
+      pauseButton.disabled = true;
+      showEmptyCharts("Pilih kelompok pada identitas LKPD untuk membuka simulasi.");
+      el("playback-status").textContent = "Pilih kelompok pada tab LKPD terlebih dahulu.";
+      return;
+    }
+    const values = {};
+    const errors = {};
+    PARAMS.forEach((param) => {
+      const raw = state.sim.inputs[param.key];
+      const parsed = parsePositive(raw);
+      values[param.key] = parsed;
+      const range = el(`range-${param.key}`);
+      if (parsed == null) {
+        const trimmed = stringValue(raw).trim();
+        errors[param.key] = trimmed ? "Masukkan angka positif yang terhingga." : "Masukkan angka positif.";
+        range.disabled = true;
+      } else {
+        if (parsed < param.baseMin || parsed > param.baseMax) {
+          errors[param.key] = `${param.label} harus berada dalam rentang ${formatNumber(param.baseMin)}–${formatNumber(param.baseMax)} ${param.unit} agar terbaca pada skala grafik tetap.`;
+        }
+        setFieldError(param.key, "");
+      }
+      if (parsed == null) setFieldError(param.key, errors[param.key]);
+    });
+    PARAMS.forEach((param) => {
+      const parsed = values[param.key];
+      if (parsed == null) return;
+      const bounds = parameterBounds(param, values);
+      updateRangeForParameter(param, parsed, bounds);
+      if (activeSliderKey === param.key) el(`range-${param.key}`).value = String(Math.min(bounds.max, Math.max(bounds.min, parsed)));
+    });
+    updateRangeHints(values);
+    updateGroupParameterAccess();
+
+    if (values.T != null) {
+      const f = 1 / values.T;
+      if (!Number.isFinite(f) || f <= 0) errors.T = "Nilai T menghasilkan frekuensi di luar rentang hitung.";
+      else values.f = f;
+    }
+    if (values.T != null && values.mediumSpeed != null) {
+      const lambda = values.mediumSpeed * values.T;
+      if (!Number.isFinite(lambda) || lambda <= 0) errors.mediumSpeed = "Kondisi medium dan periode menghasilkan panjang gelombang di luar rentang hitung.";
+      else {
+        values.lambda = lambda;
+        if (lambda < FIXED_GRAPH.wavelengthMin || lambda > FIXED_GRAPH.wavelengthMax) {
+          const message = `Panjang gelombang hasil (${formatNumber(lambda)} m) di luar skala tetap. Atur T atau vₘ agar λ berada dalam rentang ${formatNumber(FIXED_GRAPH.wavelengthMin)}–${formatNumber(FIXED_GRAPH.wavelengthMax)} m.`;
+          errors.mediumSpeed = message;
+          if (!errors.T) errors.T = message;
+        }
+      }
+    }
+    if (values.lambda != null && values.f != null) {
+      const v = values.f * values.lambda;
+      if (!Number.isFinite(v) || v <= 0) errors.mediumSpeed = "Kondisi medium dan periode menghasilkan cepat rambat di luar rentang hitung.";
+      else values.v = v;
+    }
+    if (values.A != null && (!Number.isFinite(values.A * 2.6) || values.A > FIXED_GRAPH.displacementMax)) errors.A = `Amplitudo A harus terbaca pada skala tetap −${formatNumber(FIXED_GRAPH.displacementMax)} hingga +${formatNumber(FIXED_GRAPH.displacementMax)} m.`;
+    if (values.lambda != null && (!Number.isFinite(values.lambda * 3) || values.lambda > FIXED_GRAPH.positionMax / 2)) errors.mediumSpeed = `Pilih kondisi medium dan periode agar λ tidak melebihi ${formatNumber(FIXED_GRAPH.positionMax / 2)} m pada grafik posisi.`;
+    if (values.T != null && (!Number.isFinite(values.T * 2) || values.T * 2 > FIXED_GRAPH.timeMax)) errors.T = `Periode T tidak dapat ditampilkan penuh pada skala waktu tetap 0–${formatNumber(FIXED_GRAPH.timeMax)} s.`;
+    Object.keys(errors).forEach((key) => setFieldError(key, errors[key]));
+
+    const valid = PARAMS.every((param) => Number.isFinite(values[param.key]) && values[param.key] > 0)
+      && Number.isFinite(values.f) && values.f > 0
+      && Number.isFinite(values.v) && values.v > 0
+      && Number.isFinite(values.A * 2.6)
+      && Number.isFinite(values.lambda * 3) && values.lambda * 3 > 0
+      && Number.isFinite(values.mediumSpeed) && values.mediumSpeed > 0
+      && Number.isFinite(values.T * 2) && values.T * 2 > 0
+      && Object.keys(errors).length === 0;
+
+    state.sim.inputs = { A: stringValue(state.sim.inputs.A), T: stringValue(state.sim.inputs.T), mediumSpeed: stringValue(state.sim.inputs.mediumSpeed) };
+    ["time-slider", "position-slider", "reset-button"].forEach((id) => { el(id).disabled = !valid; });
+    el("save-snapshot").disabled = !valid || isSavingExperiment;
+    playButton.disabled = !valid || isPlaying;
+    pauseButton.disabled = !valid || !isPlaying;
+    if (!valid) {
+      lastValid = null;
+      showEmptyCharts("Masukkan nilai A, T, dan vₘ yang valid untuk melihat grafik.");
+      el("playback-status").textContent = "Grafik akan muncul setelah nilai valid dimasukkan.";
+      return;
+    }
+
+    lastValid = values;
+    const maxTime = values.T * 2;
+    const maxPosition = FIXED_GRAPH.positionMax;
+    state.sim.selectedTime = Math.min(Math.max(0, state.sim.selectedTime), maxTime);
+    state.sim.selectedPosition = Math.min(Math.max(0, state.sim.selectedPosition), maxPosition);
+    const timeSlider = el("time-slider");
+    timeSlider.min = "0";
+    timeSlider.max = String(maxTime);
+    timeSlider.step = "any";
+    timeSlider.value = String(state.sim.selectedTime);
+    const positionSlider = el("position-slider");
+    positionSlider.min = "0";
+    positionSlider.max = String(maxPosition);
+    positionSlider.step = "any";
+    positionSlider.value = String(state.sim.selectedPosition);
+    animationTime = state.sim.selectedTime;
+    drawCharts(values, animationTime, state.sim.selectedPosition);
+    if (!isPlaying) el("playback-status").textContent = "Grafik diperbarui langsung dari nilai yang valid.";
+  }
+
+  function stopPlayback(saveTime) {
+    if (!isPlaying) return;
+    isPlaying = false;
+    window.cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    if (saveTime && lastValid) {
+      state.sim.selectedTime = animationTime;
+      el("time-slider").value = String(animationTime);
+      queueSave();
+    }
+    playButton.disabled = !lastValid;
+    pauseButton.disabled = true;
+    el("playback-status").textContent = "Animasi dijeda. Grafik tetap terlihat.";
+    if (lastValid) drawCharts(lastValid, animationTime, state.sim.selectedPosition);
+  }
+
+  function animate(timestamp) {
+    if (!isPlaying || !lastValid) return;
+    const cycle = lastValid.T * 2;
+    animationTime = (animationStartTime + (timestamp - animationStartMs) / 1000) % cycle;
+    el("time-slider").value = String(animationTime);
+    drawCharts(lastValid, animationTime, state.sim.selectedPosition);
+    animationFrame = window.requestAnimationFrame(animate);
+  }
+
+  function startPlayback() {
+    if (!lastValid || isPlaying) return;
+    isPlaying = true;
+    animationStartMs = performance.now();
+    animationStartTime = state.sim.selectedTime;
+    animationTime = state.sim.selectedTime;
+    playButton.disabled = true;
+    pauseButton.disabled = false;
+    el("playback-status").textContent = "Gelombang bergerak mengikuti model yang ditampilkan.";
+    animationFrame = window.requestAnimationFrame(animate);
+  }
+
+  function resetPlayback() {
+    if (isPlaying) stopPlayback(false);
+    state.sim.selectedTime = 0;
+    animationTime = 0;
+    if (lastValid) {
+      el("time-slider").value = "0";
+      drawCharts(lastValid, 0, state.sim.selectedPosition);
+    }
+    el("playback-status").textContent = "Waktu simulasi diatur ulang ke 0 s.";
+    queueSave();
+  }
+
+  function updateParameterInput(key, value) {
+    const config = GROUP_CONFIGS[state.identity.kelompok];
+    if (!config || config.variableKey !== key) return;
+    state.sim.inputs[key] = stringValue(value);
+    el(`input-${key}`).value = state.sim.inputs[key];
+    activeSliderKey = key;
+    updateSimulation();
+    activeSliderKey = null;
+    queueSave();
+  }
+
+  function renderTrialRows() {
+    obsRows.innerHTML = state.trials.map((trial, index) => {
+      const snapshot = trial.snapshot;
+      const fieldCells = Object.fromEntries(OBSERVATION_FIELDS.map(([key, label]) => [key, `<td><input type="text" inputmode="decimal" data-field="${key}" data-index="${index}" aria-label="Percobaan ${index + 1}, ${label} (hasil pengamatan murid)" value="${escapeHtml(trial.readings[key])}"></td>`]));
+      const photos = trial.photos.map((photo) => {
+        const label = photo.kind === "position" ? "Grafik simpangan terhadap posisi (y terhadap x)" : "Grafik simpangan terhadap waktu (y terhadap t)";
+        const detail = photo.kind === "position" ? `Waktu ${formatNumber(photo.selectedTime)} s` : `Posisi ${formatNumber(photo.selectedPosition)} m`;
+        const mediumDetail = Number.isFinite(photo.mediumSpeed) ? ` · vₘ = ${formatNumber(photo.mediumSpeed)} m/s` : "";
+        return `<div class="photo-item"><a href="${escapeHtml(photo.dataUrl)}" target="_blank" rel="noopener"><img src="${escapeHtml(photo.dataUrl)}" alt="${escapeHtml(label)} untuk percobaan ${index + 1}">Buka foto grafik · ${label}</a><small>${escapeHtml(detail)}${escapeHtml(mediumDetail)} · diambil ${escapeHtml(photo.capturedAt)}</small></div>`;
+      }).join("");
+      const snapshotCell = snapshot ? `
+        <td class="snapshot-cell">
+          <details><summary>Pengaturan simulasi tersimpan</summary>
+            <div class="snapshot-content">
+              <p>A = ${escapeHtml(formatNumber(snapshot.A))} m</p><p>T = ${escapeHtml(formatNumber(snapshot.T))} s</p>
+              ${Number.isFinite(snapshot.mediumSpeed ?? snapshot.v) ? `<p>vₘ = ${escapeHtml(formatNumber(snapshot.mediumSpeed ?? snapshot.v))} m/s (kondisi medium)</p>` : ""}
+              <div class="snapshot-actions"><button class="mini-button" type="button" data-action="restore" data-index="${index}">Lihat grafik kondisi ini</button><button class="mini-button danger" type="button" data-action="delete" data-index="${index}">Hapus baris</button></div>
+            </div>
+          </details>
+          <span class="snapshot-empty">Nilai A, T, dan vₘ dari percobaan ini terisi otomatis pada tabel.</span>
+          <button class="check-button" type="button" data-action="check" data-index="${index}">Periksa</button>
+          ${trial.feedback ? `<div class="feedback${trial.feedback.includes("perlu diperiksa") || trial.feedback.includes("Lengkapi") ? " is-error" : ""}" role="status">${trial.feedback}</div>` : ""}
+        </td>` : `
+        <td class="snapshot-cell"><span class="snapshot-empty">Belum ada kondisi simulasi tersimpan.</span><button class="check-button" type="button" data-action="check" data-index="${index}">Periksa</button>${trial.feedback ? `<div class="feedback is-error" role="status">${trial.feedback}</div>` : ""}</td>`;
+      const group = GROUP_CONFIGS[state.identity.kelompok];
+      const groupParameter = group ? PARAMS.find((param) => param.key === group.variableKey) : null;
+      const conditionValue = snapshot && group
+        ? (group.variableKey === "mediumSpeed" ? snapshot.mediumSpeed ?? snapshot.v : snapshot[group.variableKey])
+        : trial.condition;
+      const taskCell = group
+        ? `<div class="trial-task-label">${escapeHtml(group.tableTask)}</div>${automaticValueCell(conditionValue, groupParameter.unit)}`
+        : `<div class="trial-task-label is-unassigned">Pilih kelompok pada identitas LKPD</div><input type="text" data-field="condition" data-index="${index}" aria-label="Percobaan ${index + 1}, nilai variabel yang diubah" placeholder="Pilih kelompok dahulu" value="${escapeHtml(trial.condition)}" disabled>`;
+      const amplitudeCell = automaticValueCell(snapshot?.A ?? trial.readings.A, "m");
+      const periodCell = automaticValueCell(snapshot?.T ?? trial.readings.T, "s");
+      const mediumCell = automaticValueCell(snapshot?.mediumSpeed ?? snapshot?.v, "m/s");
+      return `<tr data-row="${index}"><td>${index + 1}</td><td class="trial-condition-cell">${taskCell}</td><td class="auto-filled-cell">${amplitudeCell}</td>${fieldCells.lambda}<td class="auto-filled-cell">${periodCell}</td>${fieldCells.f}${fieldCells.v}<td class="auto-filled-cell">${mediumCell}</td><td class="observation-note"><textarea data-field="note" data-index="${index}" aria-label="Percobaan ${index + 1}, petunjuk grafik atau catatan" placeholder="Foto grafik akan menambahkan petunjuk otomatis; kamu juga dapat menulis catatan sendiri."></textarea><span class="observation-note-hint">Foto dari tab Eksperimen akan muncul di sini dan menambahkan petunjuk otomatis.</span><div class="photo-gallery">${photos}</div></td>${snapshotCell}</tr>`;
+    }).join("");
+    state.trials.forEach((trial, index) => {
+      const note = obsRows.querySelector(`textarea[data-field="note"][data-index="${index}"]`);
+      if (note) note.value = trial.readings.note;
+    });
+    updateGroupDependentFields();
+  }
+
+  function refCell(value, unit) {
+    const text = stringValue(value).trim();
+    return text ? `${escapeHtml(text)} ${unit}` : `<span class="empty-ref">—</span>`;
+  }
+
+  function automaticValueCell(value, unit) {
+    const number = Number(value);
+    if (!Number.isFinite(number) || number <= 0) return `<span class="empty-ref">—</span>`;
+    return `<span class="auto-value">${escapeHtml(formatNumber(number))} ${unit}</span>`;
+  }
+
+  function renderCalculationRows() {
+    calcRows.innerHTML = state.trials.map((trial, index) => {
+      const readings = trial.readings;
+      return `<tr>
+        <td>${index + 1}</td>
+        <td>${refCell(trial.snapshot?.T ?? readings.T, "s")}</td>
+        <td class="step-cell"><input type="text" data-calc-field="fStep" data-index="${index}" aria-label="Percobaan ${index + 1}, langkah hitung frekuensi" placeholder="Tulis substitusi dan satuan" value="${escapeHtml(trial.calculations.fStep)}"></td>
+        <td>${refCell(readings.f, "Hz")}</td>
+        <td>${refCell(readings.lambda, "m")}</td>
+        <td class="step-cell"><input type="text" data-calc-field="vStep" data-index="${index}" aria-label="Percobaan ${index + 1}, langkah hitung cepat rambat" placeholder="Tulis substitusi dan satuan" value="${escapeHtml(trial.calculations.vStep)}"></td>
+        <td>${refCell(readings.v, "m/s")}</td>
+      </tr>`;
+    }).join("");
+    updateGroupDependentFields();
+  }
+
+  function tolerance(value, relative = 0.03) {
+    return Math.abs(value) * relative + Number.EPSILON * Math.abs(value) * 16;
+  }
+
+  function isClose(actual, expected, relative = 0.03) {
+    return Number.isFinite(actual) && Number.isFinite(expected) && Math.abs(actual - expected) <= tolerance(expected, relative);
+  }
+
+  function checkTrial(index) {
+    const trial = state.trials[index];
+    if (!trial.snapshot) {
+      trial.feedback = "Simpan percobaan dari tab Eksperimen terlebih dahulu; A, T, dan vₘ akan terisi otomatis. Setelah itu lengkapi λ, f, dan v sebelum memeriksa.";
+      return;
+    }
+    const observed = {};
+    const missing = [];
+    OBSERVATION_FIELDS.forEach(([key, label]) => {
+      const parsed = parsePositive(trial.readings[key]);
+      if (parsed == null) missing.push(label);
+      else observed[key] = parsed;
+    });
+    if (missing.length) {
+      trial.feedback = `Lengkapi isian hasil pengamatan yang belum berupa angka positif: ${escapeHtml(missing.join(", "))}. Jawaban tidak diubah.`;
+      return;
+    }
+    const reference = trial.snapshot;
+    const fFromT = 1 / reference.T;
+    const vFromReadings = observed.f * observed.lambda;
+    if (![fFromT, vFromReadings].every((value) => Number.isFinite(value) && value > 0)) {
+      trial.feedback = "Perhitungan dari isianmu berada di luar rentang angka yang dapat diperiksa. Tinjau kembali nilai dan satuannya.";
+      return;
+    }
+    const checks = [
+      ["λ", observed.lambda, reference.lambda, 0.04],
+      ["f", observed.f, reference.f, 0.05],
+      ["v", observed.v, reference.v, 0.05]
+    ];
+    const aligned = [];
+    const review = [];
+    checks.forEach(([name, actual, expected, allowed]) => {
+      (isClose(actual, expected, allowed) ? aligned : review).push(name);
+    });
+    const formulas = [];
+    const formulaReview = [];
+    (isClose(observed.f, fFromT, 0.04) ? formulas : formulaReview).push("perhitungan frekuensi");
+    (isClose(observed.v, vFromReadings, 0.05) ? formulas : formulaReview).push("perhitungan cepat rambat");
+    const pieces = [];
+    pieces.push("<p>A, T, dan vₘ sudah terisi otomatis dari pengaturan percobaan.</p>");
+    if (aligned.length) pieces.push(`<p>Sesuai dengan kondisi tersimpan: ${escapeHtml(aligned.join(", "))}.</p>`);
+    if (review.length) pieces.push(`<p>Perlu diperiksa kembali dari grafik/tabel: ${escapeHtml(review.join(", "))}.</p>`);
+    if (formulas.length) pieces.push(`<p>Langkah hitung konsisten: ${escapeHtml(formulas.join(" dan "))}.</p>`);
+    if (formulaReview.length) pieces.push(`<p>Perlu diperiksa kembali: ${escapeHtml(formulaReview.join(" dan "))} berdasarkan nilai pengamatanmu.</p>`);
+    pieces.push("<p>Isianmu tetap seperti semula; periksa skala dan satuan bila ada selisih.</p>");
+    trial.feedback = pieces.join("");
+  }
+
+  function restoreTrial(index) {
+    if (!GROUP_CONFIGS[state.identity.kelompok]) return;
+    const snapshot = state.trials[index]?.snapshot;
+    if (!snapshot) return;
+    if (isPlaying) stopPlayback(true);
+    state.sim.inputs = {
+      A: String(snapshot.A),
+      T: String(snapshot.T),
+      mediumSpeed: String(Number.isFinite(snapshot.mediumSpeed) ? snapshot.mediumSpeed : snapshot.v)
+    };
+    state.sim.selectedTime = snapshot.selectedTime || 0;
+    state.sim.selectedPosition = snapshot.selectedPosition || 0;
+    PARAMS.forEach(({ key }) => { el(`input-${key}`).value = state.sim.inputs[key]; });
+    updateSimulation();
+    announce(`Grafik kondisi percobaan ${index + 1} ditampilkan kembali. Isian pengamatan tidak berubah.`);
+    el("simulasi").scrollIntoView({ behavior: "smooth", block: "start" });
+    queueSave();
+  }
+
+  function deleteTrial(index) {
+    if (!window.confirm(`Hapus baris percobaan ${index + 1} beserta kondisi dan isian pengamatannya?`)) return;
+    state.trials.splice(index, 1);
+    while (state.trials.length < MIN_TRIALS) state.trials.push(blankTrial());
+    renderTrialRows();
+    renderCalculationRows();
+    queueSave();
+    announce(`Baris percobaan ${index + 1} dihapus.`);
+  }
+
+  function hydrateForms() {
+    Object.entries(state.identity).forEach(([key, value]) => {
+      const input = document.querySelector(`[data-identity="${key}"]`);
+      if (input) input.value = value;
+    });
+    Object.entries(state.answers).forEach(([key, value]) => {
+      const input = document.querySelector(`[data-answer="${key}"]`);
+      if (input) input.value = value;
+    });
+    const group = GROUP_CONFIGS[state.identity.kelompok];
+    if (group) {
+      const previousVariableValue = state.sim.inputs[group.variableKey];
+      state.sim.inputs = {
+        ...group.defaults,
+        [group.variableKey]: parsePositive(previousVariableValue) == null ? group.defaults[group.variableKey] : previousVariableValue
+      };
+    }
+    PARAMS.forEach(({ key }) => { el(`input-${key}`).value = state.sim.inputs[key]; });
+    renderTrialRows();
+    renderCalculationRows();
+    updateGroupStatus();
+    updateGroupDependentFields();
+    updateGroupParameterAccess();
+  }
+
+  function showStartScreen() {
+    hasStarted = false;
+    el("tab-start").hidden = false;
+    el("main-tabs").hidden = true;
+    el("tab-eksperimen").hidden = true;
+    el("tab-lkpd").hidden = true;
+    el("penyimpanan").hidden = true;
+    el("site-footer").hidden = true;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function startExperiment() {
+    if (!GROUP_CONFIGS[state.identity.kelompok]) return;
+    hasStarted = true;
+    el("tab-start").hidden = true;
+    el("main-tabs").hidden = false;
+    el("penyimpanan").hidden = false;
+    el("site-footer").hidden = false;
+    activateTab("eksperimen");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function activateTab(name, focusTab = false) {
+    if (!hasStarted) return;
+    const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+    tabs.forEach((tab) => {
+      const active = tab.dataset.tab === name;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.tabIndex = active ? 0 : -1;
+      const panel = el(`tab-${tab.dataset.tab}`);
+      if (panel) panel.hidden = !active;
+      if (active && focusTab) tab.focus();
+    });
+  }
+
+  const tabList = document.querySelector('[role="tablist"]');
+  tabList.addEventListener("click", (event) => {
+    if (!hasStarted) return;
+    const tab = event.target.closest("[data-tab]");
+    if (tab) activateTab(tab.dataset.tab);
+  });
+  tabList.addEventListener("keydown", (event) => {
+    if (!hasStarted) return;
+    const tabs = Array.from(tabList.querySelectorAll("[data-tab]"));
+    const current = tabs.indexOf(event.target.closest("[data-tab]"));
+    if (current < 0) return;
+    let next = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % tabs.length;
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = tabs.length - 1;
+    if (next !== null) {
+      event.preventDefault();
+      activateTab(tabs[next].dataset.tab, true);
+    }
+  });
+  document.querySelectorAll("[data-open-tab]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (!hasStarted) return;
+      activateTab(link.dataset.openTab);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  el("start-experiment").addEventListener("click", startExperiment);
+
+  document.querySelectorAll(".parameter-input").forEach((input) => {
+    input.addEventListener("input", (event) => {
+      const key = event.currentTarget.id.replace("input-", "");
+      const config = GROUP_CONFIGS[state.identity.kelompok];
+      if (!config || config.variableKey !== key) return;
+      if (isPlaying) stopPlayback(true);
+      state.sim.inputs[key] = event.currentTarget.value;
+      updateSimulation();
+      queueSave();
+    });
+  });
+
+  PARAMS.forEach(({ key }) => {
+    el(`range-${key}`).addEventListener("input", (event) => {
+      const config = GROUP_CONFIGS[state.identity.kelompok];
+      if (!config || config.variableKey !== key) return;
+      updateParameterInput(key, event.currentTarget.value);
+    });
+  });
+
+  el("time-slider").addEventListener("input", (event) => {
+    if (!lastValid) return;
+    if (isPlaying) stopPlayback(false);
+    state.sim.selectedTime = Number(event.currentTarget.value);
+    animationTime = state.sim.selectedTime;
+    drawCharts(lastValid, animationTime, state.sim.selectedPosition);
+    queueSave();
+  });
+
+  el("position-slider").addEventListener("input", (event) => {
+    if (!lastValid) return;
+    state.sim.selectedPosition = Number(event.currentTarget.value);
+    drawCharts(lastValid, animationTime, state.sim.selectedPosition);
+    queueSave();
+  });
+
+  playButton.addEventListener("click", startPlayback);
+  pauseButton.addEventListener("click", () => stopPlayback(true));
+  el("reset-button").addEventListener("click", resetPlayback);
+  el("save-snapshot").addEventListener("click", snapshotNextTrial);
+
+  obsRows.addEventListener("input", (event) => {
+    if (!GROUP_CONFIGS[state.identity.kelompok]) return;
+    const target = event.target;
+    const index = Number(target.dataset.index);
+    if (!Number.isInteger(index) || !state.trials[index]) return;
+    if (target.dataset.field === "condition") state.trials[index].condition = target.value;
+    else if (target.dataset.field) {
+      state.trials[index].readings[target.dataset.field] = target.value;
+      if (target.dataset.field === "note") state.trials[index].manualNote = removeGeneratedNote(target.value, state.trials[index].autoNote);
+    }
+    state.trials[index].feedback = "";
+    target.closest("tr")?.querySelector(".feedback")?.remove();
+    renderCalculationRows();
+    queueSave();
+  });
+
+  calcRows.addEventListener("input", (event) => {
+    if (!GROUP_CONFIGS[state.identity.kelompok]) return;
+    const target = event.target;
+    const index = Number(target.dataset.index);
+    if (!Number.isInteger(index) || !state.trials[index] || !target.dataset.calcField) return;
+    state.trials[index].calculations[target.dataset.calcField] = target.value;
+    queueSave();
+  });
+
+  obsRows.addEventListener("click", (event) => {
+    if (isSavingExperiment) return;
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    if (!GROUP_CONFIGS[state.identity.kelompok] && button.dataset.action !== "delete") return;
+    const index = Number(button.dataset.index);
+    if (!Number.isInteger(index) || !state.trials[index]) return;
+    if (button.dataset.action === "check") {
+      checkTrial(index);
+      renderTrialRows();
+      persistNow(true);
+      announce(`Pemeriksaan percobaan ${index + 1} selesai. Baca umpan balik di baris tersebut.`);
+    } else if (button.dataset.action === "restore") {
+      restoreTrial(index);
+    } else if (button.dataset.action === "delete") {
+      deleteTrial(index);
+    }
+  });
+
+  el("add-trial").addEventListener("click", () => {
+    if (isSavingExperiment) return;
+    state.trials.push(blankTrial());
+    renderTrialRows();
+    renderCalculationRows();
+    queueSave();
+    announce(`Baris percobaan ${state.trials.length} ditambahkan.`);
+    document.querySelector(`tr[data-row="${state.trials.length - 1}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.querySelectorAll("[data-identity]").forEach((input) => {
+    input.addEventListener(input.tagName === "SELECT" ? "change" : "input", (event) => {
+      const key = event.currentTarget.dataset.identity;
+      const previousValue = state.identity[key];
+      const nextValue = event.currentTarget.value;
+      if (key === "kelompok" && nextValue !== previousValue && previousValue && groupHasWork()) {
+        const proceed = window.confirm("Mengganti kelompok akan menghapus catatan dan jawaban kelompok saat ini agar data tidak tercampur. Lanjutkan?");
+        if (!proceed) {
+          event.currentTarget.value = previousValue;
+          return;
+        }
+        clearGroupWork();
+      }
+      state.identity[key] = nextValue;
+      if (key === "kelompok") applyGroupSelection(nextValue);
+      else queueSave();
+    });
+  });
+
+  document.querySelectorAll("[data-answer]").forEach((input) => {
+    input.addEventListener("input", (event) => {
+      state.answers[event.currentTarget.dataset.answer] = event.currentTarget.value;
+      queueSave();
+    });
+  });
+
+  el("save-button").addEventListener("click", () => persistNow(true));
+  el("print-button").addEventListener("click", () => window.print());
+  el("clear-button").addEventListener("click", () => {
+    if (!window.confirm("Hapus seluruh identitas, pengaturan, catatan, jawaban, dan kesimpulan dari perangkat ini? Tindakan ini tidak dapat dibatalkan.")) return;
+    if (isPlaying) stopPlayback(false);
+    state = freshState();
+    lastValid = null;
+    animationTime = 0;
+    storageFailed = false;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (_) { storageFailed = true; }
+    hydrateForms();
+    showStartScreen();
+    updateSimulation();
+    el("view-captured").hidden = true;
+    el("capture-status").textContent = "Atur variabel kelompok, lalu simpan percobaan untuk melampirkan kedua grafik.";
+    saveStatus.textContent = storageFailed ? "Penyimpanan browser tidak tersedia." : "Semua jawaban di perangkat ini telah dihapus.";
+    announce("Semua jawaban di perangkat ini telah dihapus.");
+  });
+
+  hydrateForms();
+  showStartScreen();
+  animationTime = state.sim.selectedTime;
+  updateSimulation();
+  if (storageFailed) saveStatus.textContent = "Penyimpanan browser tidak tersedia. Cetak LKPD agar jawabanmu tetap tersimpan.";
+})();
+
+});
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#isi">Lewati ke isi</a>
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand" aria-label="Eksperimen Gelombang">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 28"><path d="M2 14c4.5 0 4.5-10 9-10s4.5 20 9 20 4.5-20 9-20 4.5 10 9 10"/></svg></span>
+        <span>Eksperimen Gelombang</span>
+      </div>
+      <nav id="main-tabs" class="main-tabs" role="tablist" aria-label="Bagian kegiatan" hidden>
+        <button id="tab-button-eksperimen" class="main-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-eksperimen" data-tab="eksperimen">Metode eksperimen</button>
+        <button id="tab-button-lkpd" class="main-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-lkpd" data-tab="lkpd" tabindex="-1">LKPD digital</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="isi" class="page-shell">
+    <section id="tab-start" class="start-screen panel" aria-labelledby="start-title">
+      <p class="eyebrow">Sebelum memulai</p>
+      <h1 id="start-title">Identitas kelompok</h1>
+      <p class="start-intro">Pilih kelompok terlebih dahulu. Pengaturan simulasi dan pertanyaan LKPD akan mengikuti kelompok yang dipilih.</p>
+      <div class="identity-grid start-identity-grid">
+        <label>Nama<input data-identity="nama" type="text" autocomplete="name"></label>
+        <label>Kelas/Fase<input data-identity="kelas" type="text"></label>
+        <label>Kelompok<select id="group-select" data-identity="kelompok"><option value="">Pilih kelompok</option><option value="1">Kelompok 1</option><option value="2">Kelompok 2</option><option value="3">Kelompok 3</option></select></label>
+        <label>Tanggal kegiatan<input data-identity="tanggal" type="date"></label>
+      </div>
+      <div class="identity-group-status"><p id="identity-group-status" role="status">Pilih kelompok untuk mengaktifkan tombol mulai.</p></div>
+      <button id="start-experiment" class="button button-primary start-button" type="button" disabled>Mulai eksperimen →</button>
+    </section>
+
+    <div id="tab-eksperimen" class="tab-panel" role="tabpanel" aria-labelledby="tab-button-eksperimen" tabindex="0" hidden>
+    <section id="beranda" class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Lembar kegiatan peserta didik</p>
+        <h1>Mengamati gelombang,<br><span>membaca datanya.</span></h1>
+        <p class="lead">Ubah satu variabel sesuai tugas kelompokmu, amati grafik posisi dan waktu, lalu catat hasil pembacaan serta perhitunganmu di LKPD digital.</p>
+        <a class="button button-primary" href="#simulasi">Mulai eksperimen <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 420 180" preserveAspectRatio="none"><path class="wave-back" d="M0 90 C35 90 35 28 70 28 S105 152 140 152 175 28 210 28 245 152 280 152 315 28 350 28 385 90 420 90"/><path class="wave-front" d="M0 90 C35 90 35 45 70 45 S105 135 140 135 175 45 210 45 245 135 280 135 315 45 350 45 385 90 420 90"/></svg>
+      </div>
+      <div class="hero-foot">
+        <div><span class="step-number">01</span><span>Atur variabel dan baca grafik</span></div>
+        <div><span class="step-number">02</span><span>Lakukan sedikitnya lima percobaan</span></div>
+        <div><span class="step-number">03</span><span>Hitung, simpulkan, lalu presentasikan</span></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="tujuan-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Tujuan kegiatan</p><h2 id="tujuan-title">Gunakan grafik dan tabel sebagai bukti</h2></div>
+      </div>
+      <div class="objective-card">
+        <span class="objective-icon" aria-hidden="true">↗</span>
+        <p>Murid membaca data gelombang dari grafik atau tabel, menentukan amplitudo (A), panjang gelombang (λ), dan periode (T), menghitung frekuensi (f) serta cepat rambat (v), lalu menjelaskan langkah dan satuannya.</p>
+      </div>
+      <div class="quick-guide-grid">
+        <article class="guide-card"><span class="guide-index">A</span><h3>Amplitudo</h3><p>Simpangan maksimum dari garis setimbang ke puncak atau lembah.</p></article>
+        <article class="guide-card"><span class="guide-index">λ</span><h3>Panjang gelombang</h3><p>Jarak antara dua titik berurutan yang sefase pada grafik posisi.</p></article>
+        <article class="guide-card"><span class="guide-index">T</span><h3>Periode</h3><p>Waktu antara dua keadaan sefase pada grafik waktu.</p></article>
+        <article class="guide-card"><span class="guide-index">f · v</span><h3>Frekuensi dan cepat rambat</h3><p>Tentukan dari hasil pembacaan serta langkah hitungmu.</p></article>
+      </div>
+    </section>
+
+    <section id="simulasi" class="section-block" aria-labelledby="simulasi-title">
+      <div class="section-heading section-heading-row">
+        <div><p class="eyebrow">Bagian 1 · Eksperimen interaktif</p><h2 id="simulasi-title">Atur gelombang dan amati grafik</h2><p class="section-intro">Pilih amplitudo, periode, dan kondisi medium. Pada medium yang tetap, perubahan periode diikuti perubahan panjang gelombang agar cepat rambat gelombang konsisten.</p></div>
+        <span class="offline-badge"><span aria-hidden="true">●</span> Berjalan tanpa internet</span>
+      </div>
+
+      <div class="simulation-layout">
+        <aside class="control-card" aria-label="Pengaturan simulasi">
+          <div class="card-heading"><span class="card-step">01</span><div><h3>Pengaturan simulasi</h3><p>Ubah hanya variabel yang menjadi tugas kelompokmu. Pertahankan dua variabel lainnya.</p></div></div>
+          <div class="parameter-field" data-param="A">
+            <label for="input-A">Amplitudo, A <span>(meter, m)</span></label>
+            <div class="number-entry"><input id="input-A" class="parameter-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Contoh: 0,5" aria-describedby="error-A" disabled><span>m</span></div>
+            <input id="range-A" class="parameter-range" type="range" min="0.01" max="2" step="any" aria-label="Geser amplitudo dalam meter" disabled>
+            <p class="field-error" id="error-A" aria-live="polite"></p>
+            <p class="parameter-help">Rentang A mengikuti skala simpangan tetap −2 hingga +2 m.</p>
+          </div>
+          <div class="parameter-field" data-param="T">
+            <label for="input-T">Periode, T <span>(sekon/detik, s)</span></label>
+            <div class="number-entry"><input id="input-T" class="parameter-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Contoh: 4" aria-describedby="error-T" disabled><span>s</span></div>
+            <input id="range-T" class="parameter-range" type="range" min="0.5" max="5" step="any" aria-label="Geser periode dalam sekon" disabled>
+            <p class="field-error" id="error-T" aria-live="polite"></p>
+            <p class="parameter-help" id="range-hint-T">Rentang T menyesuaikan kondisi medium dan skala grafik.</p>
+          </div>
+          <div class="parameter-field" data-param="mediumSpeed">
+            <label for="input-mediumSpeed">Cepat rambat acuan medium, vₘ <span>(meter per sekon, m/s)</span></label>
+            <div class="number-entry"><input id="input-mediumSpeed" class="parameter-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Tetapkan kondisi medium" aria-describedby="error-mediumSpeed" disabled><span>m/s</span></div>
+            <input id="range-mediumSpeed" class="parameter-range" type="range" min="0.1" max="10" step="any" aria-label="Geser cepat rambat acuan medium dalam meter per sekon" disabled>
+            <p class="field-error" id="error-mediumSpeed" aria-live="polite"></p>
+            <p class="parameter-help">vₘ mewakili kondisi medium simulasi dan hanya dapat diubah oleh Kelompok 3.</p>
+            <p class="parameter-help" id="range-hint-mediumSpeed">Rentang vₘ menyesuaikan periode dan skala grafik.</p>
+          </div>
+
+          <div class="group-setup-note"><p id="group-simulation-note" role="status">Pilih kelompok pada identitas LKPD sebelum memulai eksperimen.</p><a id="group-identity-link" href="#lkpd" data-open-tab="lkpd">Buka identitas LKPD →</a></div>
+
+          <div class="playback-controls no-print">
+            <button id="play-button" class="button button-primary" type="button" disabled>▶ Putar</button>
+            <button id="pause-button" class="button button-secondary" type="button" disabled>Ⅱ Jeda</button>
+            <button id="reset-button" class="button button-quiet" type="button" disabled>Atur ulang</button>
+          </div>
+          <p id="playback-status" class="small-status" aria-live="polite">Grafik akan muncul setelah nilai valid dimasukkan.</p>
+          <div class="units-note"><strong>Ingat satuannya</strong><span>m = meter · s = sekon/detik · Hz = hertz · m/s = meter per sekon</span></div>
+        </aside>
+
+        <div class="simulation-main">
+          <div class="graph-card">
+            <div class="graph-heading"><div><span class="graph-kicker">Grafik 1</span><h3>Simpangan terhadap posisi</h3></div><span class="graph-equation">y terhadap x</span></div>
+            <label class="graph-control no-print" for="time-slider">Waktu grafik posisi: <output id="time-output">—</output> <span>(s)</span></label>
+            <input id="time-slider" class="graph-slider no-print" type="range" min="0" max="1" step="any" disabled aria-label="Pilih waktu pada grafik posisi">
+            <div class="chart-wrap" id="position-chart-wrap"><p class="empty-chart">Masukkan nilai A, T, dan vₘ yang valid untuk melihat grafik.</p><svg id="position-chart" class="chart" role="img" aria-label="Grafik simpangan terhadap posisi"></svg></div>
+            <p class="graph-caption">Skala tetap: posisi x = 0–10 m dan simpangan y = −2 hingga +2 m. Gelombang berubah pada skala ini; penanda menunjukkan A dan satu panjang gelombang λ.</p>
+          </div>
+
+          <div class="graph-card">
+            <div class="graph-heading"><div><span class="graph-kicker">Grafik 2</span><h3>Simpangan terhadap waktu</h3></div><span class="graph-equation">y terhadap t</span></div>
+            <label class="graph-control no-print" for="position-slider">Posisi grafik waktu: <output id="position-output">—</output> <span>(m)</span></label>
+            <input id="position-slider" class="graph-slider no-print" type="range" min="0" max="1" step="any" disabled aria-label="Pilih posisi pada grafik waktu">
+            <div class="chart-wrap" id="time-chart-wrap"><p class="empty-chart">Masukkan nilai A, T, dan vₘ yang valid untuk melihat grafik.</p><svg id="time-chart" class="chart" role="img" aria-label="Grafik simpangan terhadap waktu"></svg></div>
+            <p class="graph-caption">Skala tetap: waktu t = 0–10 s dan simpangan y = −2 hingga +2 m. Gelombang berubah pada skala ini; penanda menunjukkan satu periode T.</p>
+          </div>
+
+          <div class="model-note"><div class="model-symbol" aria-hidden="true">∿</div><div><strong>Model gelombang sinus ideal</strong><p>Skala grafik tetap. Ubah hanya variabel yang ditugaskan kepada kelompokmu; dua variabel lain terkunci pada nilai acuan.</p></div></div>
+        </div>
+      </div>
+
+      <div class="snapshot-bar">
+        <div class="snapshot-copy"><span class="snapshot-icon" aria-hidden="true">↳</span><div><strong>Simpan satu percobaan sekaligus</strong><p>Satu klik menyimpan pengaturan A, T, vₘ, grafik posisi, dan grafik waktu ke baris berikutnya pada LKPD. Isian pengamatan dan hasil hitung tetap kamu lengkapi sendiri.</p></div></div>
+        <button id="save-snapshot" class="button button-primary" type="button" disabled>Simpan percobaan + kedua grafik</button>
+        <div class="capture-result"><p id="capture-status" class="capture-status" aria-live="polite">Atur variabel kelompok, lalu simpan percobaan untuk melampirkan kedua grafik.</p><a id="view-captured" class="capture-view-link" href="#lkpd" data-open-tab="lkpd" hidden>Lihat percobaan tersimpan di LKPD →</a></div>
+      </div>
+    </section>
+    </div>
+
+    <div id="tab-lkpd" class="tab-panel" role="tabpanel" aria-labelledby="tab-button-lkpd" tabindex="0" hidden>
+    <section id="lkpd" class="section-block lkpd-section" aria-labelledby="lkpd-title">
+      <div class="section-heading section-heading-row">
+        <div><p class="eyebrow">Bagian 2 · LKPD digital</p><h2 id="lkpd-title">Eksperimen Gelombang</h2><p class="section-intro">Membaca grafik dan tabel dari simulasi digital</p></div>
+        <span class="worksheet-tag" id="worksheet-group-tag">Kelompok —</span>
+      </div>
+
+      <div class="worksheet-paper">
+        <div class="worksheet-info-grid">
+          <div><h3>Tujuan kegiatan</h3><p>Murid membaca data gelombang dari grafik atau tabel simulasi, menentukan A, λ, T, menghitung f dan v, serta menjelaskan langkah dan satuannya.</p></div>
+          <div><h3>Alat dan bahan</h3><p>Simulasi digital gelombang, perangkat yang tersedia atau tampilan bersama, LKPD, alat tulis, dan kalkulator bila tersedia.</p></div>
+        </div>
+
+          <div class="timing-card">
+          <div class="timing-clock" aria-hidden="true">Alur</div>
+          <div><strong>Urutan kegiatan</strong><p>Siapkan simulasi, lakukan lima percobaan dengan kondisi yang berbeda, lalu periksa catatan dan satuan. Setelah eksperimen, presentasikan hasil dan berikan umpan balik.</p></div>
+        </div>
+
+        <div class="worksheet-subsection">
+          <h3>Petunjuk kerja</h3>
+          <ol class="instruction-list">
+            <li>Bekerjalah dalam kelompok. Bagi peran untuk mengoperasikan simulasi, membaca grafik/tabel, mencatat, dan memeriksa hitungan. Peran dapat dirangkap.</li>
+            <li>Pastikan tampilan simulasi memiliki grafik simpangan terhadap posisi dan grafik simpangan terhadap waktu dengan label, skala, dan satuan yang terbaca.</li>
+            <li>Pilih nomor kelompok pada identitas terlebih dahulu. Nilai awal dan tugas pada setiap baris tabel akan terisi otomatis; hanya variabel tugas kelompok yang dapat diubah.</li>
+            <li><strong>Kelompok 1:</strong> ubah amplitudo A; pertahankan periode T dan cepat rambat acuan medium vₘ.</li>
+            <li><strong>Kelompok 2:</strong> ubah periode T; pertahankan amplitudo A dan vₘ.</li>
+            <li><strong>Kelompok 3:</strong> ubah vₘ; pertahankan amplitudo A dan periode T. vₘ adalah kondisi medium simulasi, sehingga λ dan cepat rambat hasil v dapat berubah.</li>
+            <li>Lakukan sedikitnya lima percobaan. Setelah setiap percobaan disimpan, nilai A, T, dan vₘ terisi otomatis di tabel. Baca λ dari grafik posisi, lalu hitung f dan v sendiri memakai rumus pada judul kolom. Bandingkan hasil λ dengan jarak satu gelombang pada grafik posisi.</li>
+            <li>Gunakan data yang terlihat pada grafik dan satuan pada judul kolom; jangan menebak atau mengisi angka yang tidak tersedia.</li>
+          </ol>
+        </div>
+
+        <div class="concept-note"><strong>Catatan konsep</strong><p>Simulasi ini memakai model gelombang sinus ideal (linear): A mengubah simpangan maksimum, tetapi tidak mengubah panjang gelombang, frekuensi, atau cepat rambat. Kelompok 3 mengubah kondisi medium; pada tali nyata, cepat rambat dapat berubah ketika tegangan tali berubah dengan massa per satuan panjang tetap.</p></div>
+
+        <div class="worksheet-subsection reading-guide">
+          <h3>Panduan membaca data</h3>
+          <div class="reading-grid">
+            <div><strong>Amplitudo, A (meter, m)</strong><p>Nilai dari pengaturan simulasi akan masuk otomatis ke tabel. Pada grafik, A adalah jarak vertikal dari garis setimbang ke puncak atau lembah.</p></div>
+            <div><strong>Panjang gelombang, λ (meter, m)</strong><p>Jarak mendatar antara dua titik berurutan yang sefase pada grafik simpangan-posisi.</p></div>
+            <div><strong>Periode, T (sekon/detik, s)</strong><p>Nilai dari pengaturan simulasi akan masuk otomatis ke tabel. Pada grafik waktu, T adalah selang antara dua keadaan sefase.</p></div>
+            <div><strong>Frekuensi, f (hertz, Hz) dan cepat rambat, v (meter per sekon, m/s)</strong><p>Hitung dengan rumus yang tercantum di tabel pengamatan. Pastikan satuan yang digunakan konsisten.</p></div>
+          </div>
+        </div>
+
+        <div class="worksheet-subsection observation-section">
+          <div class="table-heading"><div><span class="section-number">1</span><div><h3>Catatan hasil pengamatan</h3><p>Tekan “Simpan percobaan + kedua grafik” setelah mengatur simulasi. Nilai variabel yang diubah serta A, T, dan vₘ akan terisi otomatis. Isi λ, f, v, dan perhitungan sendiri; foto grafik ikut tersimpan sebagai petunjuk.</p></div></div><button id="add-trial" class="button button-secondary no-print" type="button" disabled>＋ Tambah percobaan</button></div>
+          <div class="table-scroll">
+            <table class="data-table observation-table">
+              <caption>Data simulasi otomatis dan isian hasil pengamatan murid</caption>
+              <thead><tr><th scope="col">No.</th><th scope="col">Variabel kelompok dan kondisi tetap</th><th scope="col">Amplitudo, A (m)<br><small>otomatis</small></th><th scope="col">Panjang gelombang, λ (m)<br><small>rumus: λ = vₘ × T</small></th><th scope="col">Periode, T (s)<br><small>otomatis</small></th><th scope="col">Frekuensi, f (Hz)<br><small>rumus: f = 1/T</small></th><th scope="col">Cepat rambat, v (m/s)<br><small>rumus: v = f × λ</small></th><th scope="col">Cepat rambat acuan medium, vₘ (m/s)<br><small>otomatis</small></th><th scope="col">Petunjuk grafik/tabel atau catatan pengamatan</th><th scope="col">Pengaturan simulasi tersimpan</th></tr></thead>
+              <tbody id="observation-rows"></tbody>
+            </table>
+          </div>
+          <div class="table-footnote"><strong>Pemeriksaan sebelum lanjut:</strong> pastikan lima percobaan mengikuti variabel kelompokmu dan nilai variabel lain tetap. Nilai A, T, dan vₘ berasal dari pengaturan eksperimen; lengkapi λ, f, dan v beserta satuannya dari grafik dan rumus. Jika grafik tidak memuat informasi yang diperlukan, tanyakan kepada pendidik sebelum menghitung.</div>
+        </div>
+
+        <div class="worksheet-subsection calculation-section">
+          <div class="table-heading"><div><span class="section-number">2</span><div><h3>Perhitungan dan pemeriksaan</h3><p>Tunjukkan substitusi dan satuan. Kolom hasil di kanan merujuk pada isian pengamatan di atas.</p></div></div></div>
+          <div class="table-scroll">
+            <table class="data-table calculation-table">
+              <caption>Langkah perhitungan murid — periode T terisi otomatis, kolom hasil menampilkan isian pengamatan</caption>
+              <thead><tr><th scope="col">No.</th><th scope="col">Periode, T (s)</th><th scope="col">Langkah hitung frekuensi (sertakan satuan)</th><th scope="col">Frekuensi, f (Hz)</th><th scope="col">Panjang gelombang, λ (m)</th><th scope="col">Langkah hitung cepat rambat (sertakan satuan)</th><th scope="col">Cepat rambat, v (m/s)</th></tr></thead>
+              <tbody id="calculation-rows"></tbody>
+            </table>
+          </div>
+          <p class="unit-check"><strong>Cek satuan:</strong> A dan λ dalam meter (m), T dalam sekon (s), f dalam hertz (Hz), dan v dalam meter per sekon (m/s). Gunakan satuan yang tercantum pada tabel.</p>
+        </div>
+
+        <div class="worksheet-subsection analysis-section">
+          <div class="table-heading"><div><span class="section-number">3</span><div><h3>Analisis hasil per kelompok</h3><p>Jawab bagian yang sesuai dengan kelompokmu dalam bentuk uraian konsep. Perhitungan dikerjakan pada tabel pengamatan.</p></div></div></div>
+          <article class="group-question" data-group-question="1" aria-disabled="true">
+            <div class="group-question-heading"><span>Kelompok 1</span><strong>Pengaruh amplitudo A</strong></div>
+            <p class="question-lock" hidden>Pilih Kelompok 1 pada identitas untuk mengisi bagian ini.</p>
+            <div class="question-field">
+              <p class="analysis-guidance">Jawab semua pertanyaan 1–4 dengan nomor. Analisis pola yang kamu amati; tidak perlu menghitung ulang.</p>
+              <ol class="analysis-prompts">
+                <li>Ketika amplitudo A diperbesar, bagaimana tinggi puncak dan kedalaman lembah berubah terhadap garis setimbang?</li>
+                <li>Apakah perubahan A mengubah jarak mendatar antara titik-titik sefase pada grafik posisi? Jelaskan perbedaan perubahan tinggi gelombang dan jarak mendatarnya.</li>
+                <li>Mengapa perubahan A tidak mengubah frekuensi ketika periode T dipertahankan tetap?</li>
+                <li>Pada model gelombang sinus ideal, mengapa perubahan A tidak mengubah cepat rambat jika kondisi medium dan periode tetap?</li>
+              </ol>
+              <label for="answer-analysisA">Jawaban Kelompok 1</label>
+              <textarea id="answer-analysisA" data-answer="analysisA" data-answer-group="1" rows="8" placeholder="Tuliskan analisis nomor 1–4. Perhitungan sudah dikerjakan pada tabel." disabled></textarea>
+            </div>
+          </article>
+          <article class="group-question" data-group-question="2" aria-disabled="true">
+            <div class="group-question-heading"><span>Kelompok 2</span><strong>Pengaruh periode T</strong></div>
+            <p class="question-lock" hidden>Pilih Kelompok 2 pada identitas untuk mengisi bagian ini.</p>
+            <div class="question-field">
+              <p class="analysis-guidance">Jawab semua pertanyaan 1–4 dengan nomor. Analisis pola yang kamu amati; tidak perlu menghitung ulang.</p>
+              <ol class="analysis-prompts">
+                <li>Ketika periode T diperbesar pada medium yang sama, bagaimana frekuensi berubah? Jelaskan hubungan sebab-akibatnya.</li>
+                <li>Bagaimana panjang gelombang berubah ketika T diperbesar sementara vₘ tetap? Jelaskan kaitannya dengan jarak yang ditempuh gelombang selama satu periode.</li>
+                <li>Mengapa cepat rambat tetap pada medium yang sama meskipun frekuensi dan panjang gelombang berubah?</li>
+                <li>Jika T makin besar, apa yang terjadi pada jumlah gelombang yang tampak dalam rentang posisi tetap dan jumlah getaran dalam rentang waktu tetap? Jelaskan perubahan pada kedua grafik.</li>
+              </ol>
+              <label for="answer-analysisB">Jawaban Kelompok 2</label>
+              <textarea id="answer-analysisB" data-answer="analysisB" data-answer-group="2" rows="8" placeholder="Tuliskan analisis nomor 1–4. Perhitungan sudah dikerjakan pada tabel." disabled></textarea>
+            </div>
+          </article>
+          <article class="group-question" data-group-question="3" aria-disabled="true">
+            <div class="group-question-heading"><span>Kelompok 3</span><strong>Pengaruh kondisi medium vₘ</strong></div>
+            <p class="question-lock" hidden>Pilih Kelompok 3 pada identitas untuk mengisi bagian ini.</p>
+            <div class="question-field">
+              <p class="analysis-guidance">Jawab semua pertanyaan 1–4 dengan nomor. Analisis pola yang kamu amati; tidak perlu menghitung ulang.</p>
+              <ol class="analysis-prompts">
+                <li>Ketika vₘ diperbesar sementara T tetap, bagaimana jarak antara titik-titik sefase pada grafik posisi berubah? Jelaskan alasannya.</li>
+                <li>Mengapa frekuensi tidak berubah ketika vₘ diubah, sedangkan periode T sumber dipertahankan tetap?</li>
+                <li>Jelaskan hubungan kualitatif antara kondisi medium, panjang gelombang, dan cepat rambat pada percobaan ini.</li>
+                <li>Pada tali nyata dengan massa per satuan panjang tetap, perubahan kondisi apa yang dapat mengubah cepat rambat? Mengapa perubahan itu berarti mediumnya juga berubah?</li>
+              </ol>
+              <label for="answer-analysisC">Jawaban Kelompok 3</label>
+              <textarea id="answer-analysisC" data-answer="analysisC" data-answer-group="3" rows="8" placeholder="Tuliskan analisis nomor 1–4. Perhitungan sudah dikerjakan pada tabel." disabled></textarea>
+            </div>
+          </article>
+          <p class="group-print-note">Pada lembar ini setiap kelompok memiliki pertanyaan khusus. Jawab bagian dengan label kelompok yang dipilih pada identitas.</p>
+        </div>
+
+        <div class="worksheet-subsection conclusion-section">
+          <h3>Kesimpulan kelompok</h3>
+          <p>Tuliskan cara menentukan besaran gelombang dari grafik, lalu rangkum pola yang ditemukan kelompokmu berdasarkan lima percobaan.</p>
+          <textarea data-answer="conclusion" rows="4" aria-label="Kesimpulan kelompok" disabled></textarea>
+        </div>
+
+        <div class="presentation-card">
+          <div class="presentation-time" aria-hidden="true">↗</div>
+          <div><h3>Persiapan presentasi hasil</h3><p>Pilih satu percobaan untuk dijelaskan. Tunjukkan sumber data, langkah menghitung f dan v, satuan, serta alasan kelompok. Simak tanggapan dan umpan balik dengan santun.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="penyimpanan" class="section-block save-section" aria-labelledby="save-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Bagian 3 · Pekerjaanmu tetap tersimpan</p><h2 id="save-title">Simpan atau cetak LKPD</h2><p class="section-intro">Identitas, isian, dan kondisi percobaan disimpan di browser pada perangkat ini. Data tidak dikirim ke akun atau server.</p></div></div>
+      <div class="save-card">
+        <div class="save-info"><span class="save-lock" aria-hidden="true">⌂</span><div><strong id="save-status" aria-live="polite">Perubahan tersimpan otomatis di perangkat ini.</strong><p>Tekan Simpan sebelum meninggalkan halaman. Cetak atau simpan sebagai PDF melalui fitur cetak browser.</p></div></div>
+        <div class="save-actions no-print">
+          <button id="save-button" class="button button-primary" type="button">Simpan</button>
+          <button id="print-button" class="button button-secondary" type="button">Cetak / Simpan sebagai PDF</button>
+          <button id="clear-button" class="button button-danger" type="button">Hapus seluruh jawaban</button>
+        </div>
+      </div>
+      <p id="live-announcement" class="sr-only" aria-live="polite"></p>
+    </section>
+    </div>
+
+    <footer id="site-footer" class="site-footer" hidden><span>Eksperimen Gelombang · LKPD digital</span><span>Simulasi dan penyimpanan berjalan pada perangkat ini.</span></footer>
+  </main>
+</body>
+</html>
