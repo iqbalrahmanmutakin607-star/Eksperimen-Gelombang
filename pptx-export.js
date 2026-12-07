@@ -154,7 +154,7 @@
   }
 
   function addInstructionSlide(pptx, payload) {
-    const slide = addPage(pptx, "Petunjuk kerja", "Urutan kegiatan dan petunjuk yang tercantum pada LKPD");
+    const slide = addPage(pptx, "Petunjuk kerja", "Langkah singkat untuk setiap percobaan");
     const items = payload.instructions || [];
     const rowH = Math.min(0.65, 4.7 / Math.max(items.length, 1));
     items.forEach((item, index) => {
@@ -164,11 +164,6 @@
       text(slide, item, { x: 1.28, y, w: 11.25, h: rowH - 0.04, fontSize: 12.5, color: COLORS.ink, valign: "mid", breakLine: false });
       if (index < items.length - 1) rect(slide, pptx, 1.28, y + rowH - 0.01, 11.25, 0.008, COLORS.line);
     });
-    if (payload.sequence) {
-      roundRect(slide, pptx, 0.74, 6.38, 11.86, 0.52, COLORS.paleBlue);
-      text(slide, "Urutan kegiatan", { x: 0.96, y: 6.47, w: 1.5, h: 0.28, fontSize: 10.5, bold: true, color: COLORS.blue });
-      text(slide, payload.sequence, { x: 2.42, y: 6.43, w: 9.9, h: 0.36, fontSize: 10.5, color: COLORS.ink });
-    }
   }
 
   function addIdentitySlide(pptx, payload) {
